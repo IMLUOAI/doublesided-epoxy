@@ -107,6 +107,19 @@
   .checkout-notice.show { display: block; }
   .checkout-notice a { color: #1f1f1f; font-weight: 700; text-decoration: underline; }
 
+  /* ---------- Multi-kit discount (Floor Paint Kit) ---------- */
+  .discount-banner {
+    background: #e8f5e9; color: #2a6b2a; border-left: 4px solid #2a6b2a;
+    padding: 12px 16px; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px;
+  }
+  .summary-row.discount-row { color: #2a6b2a; font-weight: 600; }
+  .save-line { color: #2a6b2a; font-weight: 700; font-size: 0.95rem; margin: 4px 0 12px; }
+  .kit-nudge {
+    background: #fff8d6; color: #5a4a00; border-left: 4px solid #f5d000;
+    padding: 12px 16px; font-size: 0.88rem; font-weight: 600; margin: 4px 0 12px;
+  }
+  .item-unit s { color: #999; }
+
   .continue-shopping { display: block; margin-top: 18px; font-size: 0.88rem; color: #555; }
   .continue-shopping:hover { color: #1f1f1f; text-decoration: underline; }
 
@@ -139,14 +152,21 @@
     <div id="cartItems"></div>
 
     <div id="summarySection" class="summary" style="display:none;">
+      <div id="discountBanner" class="discount-banner" style="display:none;">Buy 2+ kits &mdash; every kit after the first is 8% off.</div>
       <div class="summary-row">
         <span>Subtotal</span>
         <span id="subtotalAmount">$0.00</span>
+      </div>
+      <div class="summary-row discount-row" id="discountRow" style="display:none;">
+        <span>Multi-kit discount</span>
+        <span id="discountAmount">&minus;$0.00</span>
       </div>
       <div class="summary-row total">
         <span>Total</span>
         <span id="totalAmount">$0.00</span>
       </div>
+      <div id="saveLine" class="save-line" style="display:none;"></div>
+      <div id="kitNudge" class="kit-nudge" style="display:none;">Add another kit and save $17.36.</div>
       <p class="summary-note">Shipping and tax (if any) are calculated at checkout.</p>
       <button type="button" class="btn btn-primary checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
       <div id="checkoutNotice" class="checkout-notice"></div>
@@ -165,18 +185,11 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // ============================================================
-  //  Stripe Checkout hookup — fill this in once Stripe is set up.
-  //
-  //  Point STRIPE_CHECKOUT_ENDPOINT at a backend/Worker endpoint that:
-  //    1. Receives the cart (see body below)
-  //    2. Creates a Stripe Checkout Session with matching line_items
-  //    3. Returns { url: "<stripe checkout session url>" }
-  //  This page will then redirect the browser to that URL.
-  //
-  //  Until STRIPE_CHECKOUT_ENDPOINT is set, "Proceed to Checkout" falls
-  //  back to a pre-filled email so orders can still come through.
+  //  Stripe Checkout — see cart.js (DSEPCart.checkout).
+  //  The Worker URL lives in the CHECKOUT_WORKER_URL constant at the top
+  //  of cart.js. Until it is filled in with the real Worker URL, the Pay
+  //  button falls back to the email order flow below.
   // ============================================================
-  var STRIPE_CHECKOUT_ENDPOINT = ""; // e.g. "https://doublesided-epoxy-admin-worker.your-subdomain.workers.dev/api/create-checkout-session"
 
   function renderCart() {
     var cart = window.DSEPCart.getCart();
@@ -202,13 +215,16 @@
         ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" onerror="this.outerHTML=\'<div class=&quot;no-photo&quot;></div>\'">'
         : '<div class="no-photo"></div>';
 
-      var lineTotal = (parseFloat(item.price) || 0) * item.qty;
+      // Floor Paint Kit: first kit $216.99, each extra kit $199.63 (8% off).
+      var lineTotal = item.price_id
+        ? 216.99 + (item.qty - 1) * 199.63
+        : (parseFloat(item.price) || 0) * item.qty;
 
       row.innerHTML = ''
         + media
         + '<div>'
         + '  <div class="item-name">' + esc(item.name) + '</div>'
-        + '  <div class="item-unit">$' + esc(item.price) + ' each' + (item.unit ? " &middot; " + esc(item.unit) : "") + '</div>'
+        + '  <div class="item-unit">' + unitLine(item) + '</div>'
         + '  <button type="button" class="remove-link" data-remove="' + esc(item.sku) + '">Remove</button>'
         + '</div>'
         + '<div class="qty-control">'
@@ -260,9 +276,43 @@
   }
 
   function updateSummary(cart) {
-    var total = window.DSEPCart.cartTotal();
-    document.getElementById("subtotalAmount").textContent = "$" + total.toFixed(2);
+    var listTotal = window.DSEPCart.cartTotal();
+    var kits = window.DSEPCart.kitCount();
+    var savings = kits > 1 ? (kits - 1) * 17.36 : 0; // $216.99 - $199.63 per extra kit
+    var total = listTotal - savings;
+    document.getElementById("subtotalAmount").textContent = "$" + listTotal.toFixed(2);
     document.getElementById("totalAmount").textContent = "$" + total.toFixed(2);
+
+    var discountRow = document.getElementById("discountRow");
+    var saveLine = document.getElementById("saveLine");
+    var nudge = document.getElementById("kitNudge");
+    var banner = document.getElementById("discountBanner");
+    banner.style.display = kits >= 1 ? "block" : "none";
+    if (savings > 0) {
+      discountRow.style.display = "flex";
+      document.getElementById("discountAmount").textContent = "\u2212$" + savings.toFixed(2);
+      saveLine.style.display = "block";
+      saveLine.textContent = "You save $" + savings.toFixed(2) + " on this order.";
+      nudge.style.display = "none";
+    } else {
+      discountRow.style.display = "none";
+      saveLine.style.display = "none";
+      // Exactly one kit in the cart: nudge the buyer to add another.
+      nudge.style.display = kits === 1 ? "block" : "none";
+    }
+  }
+
+  // Per-line price text. Kit rows show the first kit at $216.99 and each
+  // extra kit struck through at $216.99 -> $199.63.
+  function unitLine(item) {
+    if (!item.price_id) {
+      return "$" + esc(item.price) + " each" + (item.unit ? " &middot; " + esc(item.unit) : "");
+    }
+    if (item.qty > 1) {
+      return "1 &times; $216.99 + " + (item.qty - 1) + " &times; <s>$216.99</s> $199.63" +
+        (item.unit ? " &middot; " + esc(item.unit) : "");
+    }
+    return "$216.99 each" + (item.unit ? " &middot; " + esc(item.unit) : "");
   }
 
   function esc(s) {
@@ -275,43 +325,38 @@
     var cart = window.DSEPCart.getCart();
     if (!cart.length) return;
 
-    if (STRIPE_CHECKOUT_ENDPOINT) {
-      var btn = document.getElementById("checkoutBtn");
-      btn.disabled = true;
-      btn.textContent = "Redirecting…";
-      fetch(STRIPE_CHECKOUT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: cart })
-      })
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          if (data.url) {
-            window.location = data.url;
-          } else {
-            throw new Error(data.error || "No checkout URL returned");
-          }
-        })
-        .catch(function (err) {
-          btn.disabled = false;
-          btn.textContent = "Proceed to Checkout";
-          showNotice("Checkout failed: " + err.message);
-        });
+    // Only Floor Paint Kits can be paid online so far. A mixed cart goes
+    // through the email order flow instead.
+    if (cart.some(function (c) { return !c.price_id; })) {
+      showEmailFallback(cart);
       return;
     }
 
-    // Fallback while Stripe isn't wired up yet: pre-fill an order email.
+    var btn = document.getElementById("checkoutBtn");
+    btn.disabled = true;
+    btn.textContent = "Redirecting\u2026";
+    window.DSEPCart.checkout().catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = "Proceed to Checkout";
+      if (err && err.message === "Online checkout isn't connected yet.") {
+        showEmailFallback(cart);
+      } else {
+        showNotice("Checkout failed: " + (err ? err.message : "unknown error"));
+      }
+    });
+  });
+
+  function showEmailFallback(cart) {
     var lines = cart.map(function (item) {
-      return "- " + item.name + " (" + item.sku + ") x" + item.qty + " — $" + (parseFloat(item.price) * item.qty).toFixed(2);
+      return "- " + item.name + " (" + item.sku + ") x" + item.qty + " \u2014 $" + (parseFloat(item.price) * item.qty).toFixed(2);
     });
     var total = window.DSEPCart.cartTotal().toFixed(2);
     var body = "Order request:\n\n" + lines.join("\n") + "\n\nTotal: $" + total + "\n\nName:\nShipping Address:\nPhone:";
     var mailto = "mailto:doublesidediscm.usa@outlook.com"
-      + "?subject=" + encodeURIComponent("Order Request — Double-Sided Epoxy")
+      + "?subject=" + encodeURIComponent("Order Request \u2014 Double-Sided Epoxy")
       + "&body=" + encodeURIComponent(body);
-
-    showNotice('Online checkout isn\'t connected yet. <a href="' + mailto + '">Click here to email us your order</a> and we\'ll follow up to arrange payment.');
-  });
+    showNotice('Online checkout isn\'t available for everything in your cart yet. <a href="' + mailto + '">Click here to email us your order</a> and we\'ll follow up to arrange payment.');
+  }
 
   function showNotice(html) {
     var notice = document.getElementById("checkoutNotice");

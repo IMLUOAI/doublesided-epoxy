@@ -1699,6 +1699,27 @@
           linear-gradient(135deg, #a81212, #4a0505);
       }
 
+      /* ---------- Floor Paint Kit colour picker ---------- */
+      #kitSwatch { position: relative; }
+      .kit-colour-picker { margin: 14px 0 4px; }
+      .kit-colour-label { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+      .kit-colours { display: flex; gap: 10px; flex-wrap: wrap; }
+      .kit-colour-btn {
+        width: 34px; height: 34px; border-radius: 50%;
+        border: 2px solid #ccc; cursor: pointer; padding: 0;
+      }
+      .kit-colour-btn:hover { border-color: #1f1f1f; }
+      .kit-colour-btn.selected {
+        border-color: #1f1f1f;
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1f1f1f;
+      }
+      .kit-discount-note { font-size: 0.85rem; color: #2a6b2a; margin: 10px 0 0; font-weight: 600; }
+      .kit-photo-note {
+        position: absolute; left: 12px; bottom: 12px;
+        background: rgba(31, 31, 31, 0.85); color: #fff;
+        font-size: 0.78rem; font-weight: 600; padding: 6px 10px; border-radius: 4px;
+      }
+
       /* ---------- Social Links ---------- */
       .social-row {
         display: flex;
@@ -2455,14 +2476,15 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
             </div>
           </div>
 
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-white">
-              <div class="carousel" data-sku="D1DPB30"><img class="carousel-slide active" itemprop="image" src="products/d1dpb30-1.jpg" alt="White Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/d1dpb30-2.jpg" alt="White Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/d1dpb30-3.jpg" alt="White Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/d1dpb30-4.jpg" alt="White Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/d1dpb30-5.jpg" alt="White Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/d1dpb30-6.jpg" alt="White Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
+          <div class="product-card" id="kitCard" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch sw-white" id="kitSwatch">
+              <div class="carousel" id="kitCarousel" data-managed="true" data-sku="D1DPB30"><img class="carousel-slide active" itemprop="image" src="products/d1dpb30-1.jpg" alt="White Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/d1dpb30-2.jpg" alt="White Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/d1dpb30-3.jpg" alt="White Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/d1dpb30-4.jpg" alt="White Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/d1dpb30-5.jpg" alt="White Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/d1dpb30-6.jpg" alt="White Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
               <span class="product-finish-tag">Satin</span>
+              <span class="kit-photo-note" id="kitPhotoNote" style="display:none;">Photos coming soon</span>
             </div>
             <div class="product-body">
-              <div class="product-name" itemprop="name">White Floor Paint Kit</div>
-              <div class="product-sku">SKU: <span itemprop="sku">D1DPB30</span></div>
+              <div class="product-name" id="kitName" itemprop="name">White Floor Paint Kit</div>
+              <div class="product-sku">SKU: <span itemprop="sku" id="kitSku">D1DPB30</span></div>
               <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
                 <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="216.99">216.99</span></span>
                 <span class="unit">5 Gallon (640 Fl Oz)</span>
@@ -2470,127 +2492,27 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
                 <link itemprop="itemCondition" href="https://schema.org/NewCondition">
                 <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
               </div>
-              <p class="product-desc" itemprop="description">Professional Floor Paint Kit — White, 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages &amp; basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days — fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.</p>
+              <p class="product-desc" id="kitDesc" itemprop="description">Professional Floor Paint Kit — White, 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages &amp; basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days — fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.</p>
               <div class="product-meta">
                 <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
                 <span class="badge">New</span>
                 <span class="badge in-stock">In Stock</span>
               </div>
               <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
-              <div class="product-buy" data-sku="D1DPB30">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1DPB30" data-name="White Floor Paint Kit" data-price="216.99" data-unit="5 Gallon (640 Fl Oz)">Add to Cart</button>
+              <div class="kit-colour-picker" id="kitColourPicker">
+                <div class="kit-colour-label">Colour: <strong id="kitColourName">White</strong></div>
+                <div class="kit-colours" role="radiogroup" aria-label="Choose a colour">
+                  <button type="button" class="kit-colour-btn sw-white selected" role="radio" aria-checked="true" aria-label="White" title="White" data-colour="White" data-sku="D1DPB30" data-price-id="price_1UlMgA7v9C0npdRu88Pqi1MO"></button>
+                  <button type="button" class="kit-colour-btn sw-black" role="radio" aria-checked="false" aria-label="Black" title="Black" data-colour="Black" data-sku="D1CKQ-35" data-price-id="price_1UlMh07v9C0npdRu5G8pIJOY"></button>
+                  <button type="button" class="kit-colour-btn sw-smoke" role="radio" aria-checked="false" aria-label="Sea Gray" title="Sea Gray" data-colour="Sea Gray" data-sku="D1CKQ-24" data-price-id="price_1UlMh07v9C0npdRuzKrbx5RL"></button>
+                  <button type="button" class="kit-colour-btn sw-charcoal" role="radio" aria-checked="false" aria-label="Gray" title="Gray" data-colour="Gray" data-sku="D1CKQ-32" data-price-id="price_1UlMh17v9C0npdRu8m4795Lz"></button>
+                  <button type="button" class="kit-colour-btn sw-amber" role="radio" aria-checked="false" aria-label="Yellow" title="Yellow" data-colour="Yellow" data-sku="D1DPB-V07" data-price-id="price_1UlMh07v9C0npdRu7S2y5LX7"></button>
+                  <button type="button" class="kit-colour-btn sw-silver" role="radio" aria-checked="false" aria-label="Silver Grey — photos coming soon" title="Silver Grey — photos coming soon" data-colour="Silver Grey" data-sku="D1CKQ-14" data-price-id="price_1UlMnE7v9C0npdRuGsNkxcaA"></button>
+                </div>
+                <p class="kit-discount-note">Buy 2+ kits &mdash; every kit after the first is 8% off ($199.63).</p>
               </div>
-            </div>
-          </div>
-
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-black">
-              <div class="carousel" data-sku="D1CKQ-35"><img class="carousel-slide active" itemprop="image" src="products/d1ckq-35-1.jpg" alt="Black Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/d1ckq-35-2.jpg" alt="Black Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/d1ckq-35-3.jpg" alt="Black Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/d1ckq-35-4.jpg" alt="Black Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/d1ckq-35-5.jpg" alt="Black Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/d1ckq-35-6.jpg" alt="Black Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
-              <span class="product-finish-tag">Satin</span>
-            </div>
-            <div class="product-body">
-              <div class="product-name" itemprop="name">Black Floor Paint Kit</div>
-              <div class="product-sku">SKU: <span itemprop="sku">D1CKQ-35</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="216.99">216.99</span></span>
-                <span class="unit">5 Gallon (640 Fl Oz)</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" itemprop="description">Professional Floor Paint Kit — Black, 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages &amp; basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days — fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-                <span class="badge in-stock">In Stock</span>
-              </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
-              <div class="product-buy" data-sku="D1CKQ-35">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1CKQ-35" data-name="Black Floor Paint Kit" data-price="216.99" data-unit="5 Gallon (640 Fl Oz)">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-smoke">
-              <div class="carousel" data-sku="D1CKQ-24"><img class="carousel-slide active" itemprop="image" src="products/d1ckq-24-1.jpg" alt="Sea Gray Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/d1ckq-24-2.jpg" alt="Sea Gray Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/d1ckq-24-3.jpg" alt="Sea Gray Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/d1ckq-24-4.jpg" alt="Sea Gray Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/d1ckq-24-5.jpg" alt="Sea Gray Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/d1ckq-24-6.jpg" alt="Sea Gray Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
-              <span class="product-finish-tag">Satin</span>
-            </div>
-            <div class="product-body">
-              <div class="product-name" itemprop="name">Sea Gray Floor Paint Kit</div>
-              <div class="product-sku">SKU: <span itemprop="sku">D1CKQ-24</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="216.99">216.99</span></span>
-                <span class="unit">5 Gallon (640 Fl Oz)</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" itemprop="description">Professional Floor Paint Kit — Sea Gray, 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages &amp; basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days — fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-                <span class="badge in-stock">In Stock</span>
-              </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
-              <div class="product-buy" data-sku="D1CKQ-24">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1CKQ-24" data-name="Sea Gray Floor Paint Kit" data-price="216.99" data-unit="5 Gallon (640 Fl Oz)">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-charcoal">
-              <div class="carousel" data-sku="D1CKQ-32"><img class="carousel-slide active" itemprop="image" src="products/d1ckq-32-1.jpg" alt="Gray (Dark Slate) Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/d1ckq-32-2.jpg" alt="Gray (Dark Slate) Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/d1ckq-32-3.jpg" alt="Gray (Dark Slate) Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/d1ckq-32-4.jpg" alt="Gray (Dark Slate) Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/d1ckq-32-5.jpg" alt="Gray (Dark Slate) Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/d1ckq-32-6.jpg" alt="Gray (Dark Slate) Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
-              <span class="product-finish-tag">Satin</span>
-            </div>
-            <div class="product-body">
-              <div class="product-name" itemprop="name">Gray (Dark Slate) Floor Paint Kit</div>
-              <div class="product-sku">SKU: <span itemprop="sku">D1CKQ-32</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="216.99">216.99</span></span>
-                <span class="unit">5 Gallon (640 Fl Oz)</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" itemprop="description">Professional Floor Paint Kit — Gray (dark slate), 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages &amp; basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days — fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-                <span class="badge in-stock">In Stock</span>
-              </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
-              <div class="product-buy" data-sku="D1CKQ-32">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1CKQ-32" data-name="Gray (Dark Slate) Floor Paint Kit" data-price="216.99" data-unit="5 Gallon (640 Fl Oz)">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-amber">
-              <div class="carousel" data-sku="D1DPB-V07"><img class="carousel-slide active" itemprop="image" src="products/d1dpb-v07-1.jpg" alt="Yellow Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/d1dpb-v07-2.jpg" alt="Yellow Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/d1dpb-v07-3.jpg" alt="Yellow Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/d1dpb-v07-4.jpg" alt="Yellow Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/d1dpb-v07-5.jpg" alt="Yellow Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/d1dpb-v07-6.jpg" alt="Yellow Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
-              <span class="product-finish-tag">Satin</span>
-            </div>
-            <div class="product-body">
-              <div class="product-name" itemprop="name">Yellow Floor Paint Kit</div>
-              <div class="product-sku">SKU: <span itemprop="sku">D1DPB-V07</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="216.99">216.99</span></span>
-                <span class="unit">5 Gallon (640 Fl Oz)</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" itemprop="description">Professional Floor Paint Kit — Yellow, 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages &amp; basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days — fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-                <span class="badge in-stock">In Stock</span>
-              </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
-              <div class="product-buy" data-sku="D1DPB-V07">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1DPB-V07" data-name="Yellow Floor Paint Kit" data-price="216.99" data-unit="5 Gallon (640 Fl Oz)">Add to Cart</button>
+              <div class="product-buy" id="kitBuy" data-sku="D1DPB30">
+                <button type="button" class="btn btn-primary add-to-cart-btn" id="kitAddBtn" data-sku="D1DPB30" data-name="White Floor Paint Kit" data-price="216.99" data-unit="5 Gallon (640 Fl Oz)" data-price-id="price_1UlMgA7v9C0npdRu88Pqi1MO" data-colour="White">Add to Cart</button>
               </div>
             </div>
           </div></div>
@@ -3041,7 +2963,9 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
             name: btn.getAttribute("data-name"),
             price: btn.getAttribute("data-price"),
             unit: btn.getAttribute("data-unit"),
-            image: img ? img.getAttribute("src") : ""
+            image: img ? img.getAttribute("src") : "",
+            price_id: btn.getAttribute("data-price-id") || "",
+            colour: btn.getAttribute("data-colour") || ""
           });
           var original = btn.textContent;
           btn.textContent = "Added ✓";
@@ -3058,7 +2982,7 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
       // Until real photos are uploaded, every <img> 404s, gets hidden by the
       // onerror handler below, and the carousel quietly disappears — leaving
       // just the colored swatch + finish tag, same as before.
-      document.querySelectorAll(".carousel").forEach(function (carousel) {
+      document.querySelectorAll(".carousel:not([data-managed])").forEach(function (carousel) {
         var slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
         var dots = Array.from(carousel.querySelectorAll(".dot"));
         var prevBtn = carousel.querySelector(".carousel-arrow.prev");
@@ -3208,11 +3132,11 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
 
         document.querySelectorAll(".carousel").forEach(function (carousel) {
           var card = carousel.closest(".product-card");
-          var nameEl = card ? card.querySelector(".product-name") : null;
-          var name = nameEl ? nameEl.textContent.trim() : "";
           carousel.querySelectorAll(".carousel-slide").forEach(function (img) {
             img.addEventListener("click", function () {
               if (img.style.display === "none") return;
+              var nameEl = card ? card.querySelector(".product-name") : null;
+              var name = nameEl ? nameEl.textContent.trim() : "";
               var shots = [];
               var start = 0;
               carousel.querySelectorAll(".carousel-slide").forEach(function (slide) {
@@ -3384,5 +3308,164 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
       })();
     </script>
   
+
+
+    <script>
+      // ---------- Floor Paint Kit colour picker ----------
+      // One card, six colours. Picking a colour swaps the card photos, SKU,
+      // name, description and the Add to Cart data (SKU + Stripe price ID).
+      // The kit carousel is managed here, not by the generic carousel code
+      // above (it carries data-managed="true" and is skipped there).
+      // Silver Grey photos (products/d1ckq-14-1.jpg ... -6.jpg) are NOT
+      // uploaded yet: until they are, its carousel falls back to the silver
+      // swatch and a "Photos coming soon" badge is shown.
+      (function () {
+        var COLOURS = [
+          { name: "White", sku: "D1DPB30", swatch: "sw-white", priceId: "price_1UlMgA7v9C0npdRu88Pqi1MO", descColour: "White", photos: true },
+          { name: "Black", sku: "D1CKQ-35", swatch: "sw-black", priceId: "price_1UlMh07v9C0npdRu5G8pIJOY", descColour: "Black", photos: true },
+          { name: "Gray", sku: "D1CKQ-32", swatch: "sw-charcoal", priceId: "price_1UlMh17v9C0npdRu8m4795Lz", descColour: "Gray (dark slate)", photos: true },
+          { name: "Sea Gray", sku: "D1CKQ-24", swatch: "sw-smoke", priceId: "price_1UlMh07v9C0npdRuzKrbx5RL", descColour: "Sea Gray", photos: true },
+          { name: "Yellow", sku: "D1DPB-V07", swatch: "sw-amber", priceId: "price_1UlMh07v9C0npdRu7S2y5LX7", descColour: "Yellow", photos: true },
+          { name: "Silver Grey", sku: "D1CKQ-14", swatch: "sw-silver", priceId: "price_1UlMnE7v9C0npdRuGsNkxcaA", descColour: "Silver Grey", photos: false }
+        ];
+        var DESC_TAIL = ", 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages & basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days \u2014 fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.";
+
+        var card = document.getElementById("kitCard");
+        if (!card) return;
+        var swatchEl = document.getElementById("kitSwatch");
+        var carousel = document.getElementById("kitCarousel");
+        var nameEl = document.getElementById("kitName");
+        var skuEl = document.getElementById("kitSku");
+        var descEl = document.getElementById("kitDesc");
+        var colourNameEl = document.getElementById("kitColourName");
+        var photoNoteEl = document.getElementById("kitPhotoNote");
+        var buyWrap = document.getElementById("kitBuy");
+        var addBtn = document.getElementById("kitAddBtn");
+        var pickerBtns = Array.prototype.slice.call(
+          document.querySelectorAll("#kitColourPicker .kit-colour-btn"));
+
+        var slides = [], dots = [], failed = [], currentSlide = 0;
+
+        function slideSrc(colour, i) {
+          return "products/" + colour.sku.toLowerCase() + "-" + (i + 1) + ".jpg";
+        }
+        function validIndexes() {
+          var idxs = [];
+          slides.forEach(function (s, i) { if (!failed[i]) idxs.push(i); });
+          return idxs;
+        }
+        function refreshState() {
+          var valid = validIndexes();
+          dots.forEach(function (d, i) { d.style.display = failed[i] ? "none" : ""; });
+          if (valid.length === 0) {
+            carousel.classList.add("no-photos");
+          } else if (valid.length === 1) {
+            carousel.classList.add("single-photo");
+          } else {
+            carousel.classList.remove("single-photo");
+          }
+        }
+        function showSlide(i) {
+          var valid = validIndexes();
+          if (valid.length === 0) return;
+          if (valid.indexOf(i) === -1) i = valid[0];
+          currentSlide = i;
+          slides.forEach(function (s, idx) { s.classList.toggle("active", idx === currentSlide); });
+          dots.forEach(function (d, idx) { d.classList.toggle("active", idx === currentSlide); });
+        }
+        function step(dir) {
+          var valid = validIndexes();
+          if (valid.length < 2) return;
+          var pos = valid.indexOf(currentSlide);
+          pos = (pos + dir + valid.length) % valid.length;
+          showSlide(valid[pos]);
+        }
+        function updateCarousel(colour) {
+          // The 6 slide <img> elements stay put (so the photo-zoom click
+          // handlers bound at page load keep working); only their sources
+          // change. Failed/visibility state is reset for the new colour.
+          slides.forEach(function (img, i) {
+            img.setAttribute("src", slideSrc(colour, i));
+            img.setAttribute("alt", colour.name + " Floor Paint Kit, photo " + (i + 1));
+            img.style.display = "";
+            img.classList.toggle("active", i === 0);
+            failed[i] = false;
+          });
+          dots.forEach(function (d, i) {
+            d.style.display = "";
+            d.classList.toggle("active", i === 0);
+          });
+          carousel.classList.remove("no-photos", "single-photo");
+          currentSlide = 0;
+          refreshState();
+        }
+        function selectColour(colour) {
+          swatchEl.className = "product-swatch " + colour.swatch;
+          carousel.setAttribute("data-sku", colour.sku);
+          buyWrap.setAttribute("data-sku", colour.sku);
+          nameEl.textContent = colour.name + " Floor Paint Kit";
+          skuEl.textContent = colour.sku;
+          descEl.textContent = "Professional Floor Paint Kit \u2014 " + colour.descColour + DESC_TAIL;
+          colourNameEl.textContent = colour.name;
+          addBtn.setAttribute("data-sku", colour.sku);
+          addBtn.setAttribute("data-name", colour.name + " Floor Paint Kit");
+          addBtn.setAttribute("data-price", "216.99");
+          addBtn.setAttribute("data-unit", "5 Gallon (640 Fl Oz)");
+          addBtn.setAttribute("data-price-id", colour.priceId);
+          addBtn.setAttribute("data-colour", colour.name);
+          pickerBtns.forEach(function (b) {
+            var on = b.getAttribute("data-colour") === colour.name;
+            b.classList.toggle("selected", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          photoNoteEl.style.display = colour.photos ? "none" : "block";
+          updateCarousel(colour);
+        }
+
+        pickerBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var name = b.getAttribute("data-colour");
+            COLOURS.forEach(function (c) { if (c.name === name) selectColour(c); });
+          });
+        });
+
+        // Wire the kit carousel once (slides/dots/arrows are persistent —
+        // only their image sources change per colour).
+        slides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
+        dots = Array.prototype.slice.call(carousel.querySelectorAll(".dot"));
+        failed = [false, false, false, false, false, false];
+        slides.forEach(function (img, i) {
+          img.addEventListener("error", function () {
+            failed[i] = true;
+            img.style.display = "none";
+            refreshState();
+            if (currentSlide === i) showSlide(validIndexes()[0]);
+          });
+        });
+        var prevBtn = carousel.querySelector(".carousel-arrow.prev");
+        var nextBtn = carousel.querySelector(".carousel-arrow.next");
+        if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
+        if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
+        dots.forEach(function (d) {
+          d.addEventListener("click", function () {
+            showSlide(parseInt(d.getAttribute("data-idx"), 10));
+          });
+        });
+
+        // Touch swipe (attached once).
+        var touchStartX = null;
+        carousel.addEventListener("touchstart", function (e) {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        carousel.addEventListener("touchend", function (e) {
+          if (touchStartX === null) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) step(dx > 0 ? -1 : 1);
+          touchStartX = null;
+        });
+
+        selectColour(COLOURS[0]); // default: White
+      })();
+    </script>
 
 </body></html>
