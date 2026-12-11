@@ -1727,11 +1727,6 @@
         box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1f1f1f;
       }
       .kit-discount-note { font-size: 0.85rem; color: #2a6b2a; margin: 10px 0 0; font-weight: 600; }
-      .kit-photo-note {
-        position: absolute; left: 12px; bottom: 12px;
-        background: rgba(31, 31, 31, 0.85); color: #fff;
-        font-size: 0.78rem; font-weight: 600; padding: 6px 10px; border-radius: 4px;
-      }
 
       /* ---------- Tub & Tile Spray Paint colour picker ---------- */
       .spray-colour-picker { margin: 14px 0 4px; }
@@ -1745,6 +1740,47 @@
       .spray-colour-btn.selected {
         border-color: #1f1f1f;
         box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1f1f1f;
+      }
+
+
+      /* ---------- Concrete Floor Paint (Acrylic) colour picker ---------- */
+      .acrylic-colour-picker { margin: 14px 0 4px; }
+      .acrylic-colour-label { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+      .acrylic-colours { display: flex; gap: 10px; flex-wrap: wrap; }
+      .acrylic-colour-btn {
+        width: 34px; height: 34px; border-radius: 50%;
+        border: 2px solid #ccc; cursor: pointer; padding: 0;
+      }
+      .acrylic-colour-btn:hover { border-color: #1f1f1f; }
+      .acrylic-colour-btn.selected {
+        border-color: #1f1f1f;
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1f1f1f;
+      }
+      .sw-lake {
+        background: radial-gradient(
+            ellipse at 30% 30%,
+            rgba(255, 255, 255, 0.5),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 70% 70%,
+            rgba(90, 160, 220, 0.6),
+            transparent 55%
+          ),
+          linear-gradient(135deg, #2a5a8a, #123a5c);
+      }
+      .sw-smokegrey {
+        background: radial-gradient(
+            ellipse at 30% 30%,
+            rgba(255, 255, 255, 0.45),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 70% 70%,
+            rgba(170, 172, 176, 0.55),
+            transparent 55%
+          ),
+          linear-gradient(135deg, #7a7d80, #3f4245);
       }
 
       /* ---------- Social Links ---------- */
@@ -2291,86 +2327,37 @@
             </div>
           </div>
 
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-silver">
-              <div class="carousel" data-sku="DSEP-ACF-02"><img class="carousel-slide active" itemprop="image" src="products/dsep-acf-02-1.jpg" alt="Smoky Gray Concrete Floor Paint — Acrylic, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-acf-02-3.jpg" alt="Smoky Gray Concrete Floor Paint — Acrylic, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-acf-02-4.jpg" alt="Smoky Gray Concrete Floor Paint — Acrylic, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-acf-02-5.jpg" alt="Smoky Gray Concrete Floor Paint — Acrylic, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-acf-02-6.jpg" alt="Smoky Gray Concrete Floor Paint — Acrylic, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/dsep-acf-02-7.jpg" alt="Smoky Gray Concrete Floor Paint — Acrylic, photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-acf-02-8.jpg" alt="Smoky Gray Concrete Floor Paint — Acrylic, photo 7" loading="lazy" data-idx="6"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button></div></div>
-              <span class="product-finish-tag">Satin</span>
+          <div class="product-card" id="acrylicCard" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch sw-silver" id="acrylicSwatch">
+              <div class="carousel" id="acrylicCarousel" data-managed="true" data-sku="DSEP-ACF-02"><img class="carousel-slide active" itemprop="image" src="products/dsep-acf-02-1.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-acf-02-3.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-acf-02-4.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-acf-02-5.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-acf-02-6.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/dsep-acf-02-7.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-acf-02-8.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 7" loading="lazy" data-idx="6"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button></div></div>
+              <span class="product-finish-tag" id="acrylicFinishTag">Satin</span>
             </div>
             <div class="product-body">
-              <div class="product-name" itemprop="name">Smoky Gray Concrete Floor Paint — Acrylic</div>
-              <div class="product-sku">SKU: <span itemprop="sku">DSEP-ACF-02</span></div>
+              <div class="product-name" id="acrylicName" itemprop="name">Concrete Floor Paint — Acrylic (Smoky Gray)</div>
+              <div class="product-sku">SKU: <span itemprop="sku" id="acrylicSku">DSEP-ACF-02</span></div>
               <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="186.99">186.99</span></span>
-                <span class="unit">/ 5-gallon pail</span>
+                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" id="acrylicPrice" content="186.99">186.99</span></span>
+                <span class="unit" id="acrylicUnit">/ 5-gallon pail</span>
                 <link itemprop="availability" href="https://schema.org/InStock">
                 <link itemprop="itemCondition" href="https://schema.org/NewCondition">
                 <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
               </div>
-              <p class="product-desc" itemprop="description">Single-component, no-mix acrylic concrete coating in silver gray — a water- and slip-resistant satin finish for garages, basements, and pool decks, indoors or out.</p>
+              <p class="product-desc" id="acrylicDesc" itemprop="description">Single-component, no-mix acrylic concrete coating in silver gray — a water- and slip-resistant satin finish for garages, basements, and pool decks, indoors or out.</p>
               <div class="product-meta">
                 <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
                 <span class="badge">New</span>
                 <span class="badge in-stock">In Stock</span>
               </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1,000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
-              <div class="product-buy" data-sku="DSEP-ACF-02">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="DSEP-ACF-02" data-name="Smoky Gray Concrete Floor Paint — Acrylic" data-price="186.99" data-unit="/ 5-gallon pail" data-price-id="price_1UlOPm7v9C0npdRuQMA24ddR">Add to Cart</button>
+              <div class="product-specs" id="acrylicSpecs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1,000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
+              <div class="acrylic-colour-picker" id="acrylicColourPicker">
+                <div class="acrylic-colour-label">Colour: <strong id="acrylicColourName">Smoky Gray</strong></div>
+                <div class="acrylic-colours" role="radiogroup" aria-label="Choose a colour">
+                  <button type="button" class="acrylic-colour-btn sw-silver selected" role="radio" aria-checked="true" aria-label="Smoky Gray" title="Smoky Gray" data-colour="Smoky Gray" data-sku="DSEP-ACF-02" data-price-id="price_1UlOPm7v9C0npdRuQMA24ddR"></button>
+                  <button type="button" class="acrylic-colour-btn sw-lake" role="radio" aria-checked="false" aria-label="Lake Blue" title="Lake Blue" data-colour="Lake Blue" data-sku="DSEP-SPS-03" data-price-id="price_1UlOPn7v9C0npdRuBfpmpSRc"></button>
+                </div>
               </div>
-            </div>
-          </div>
-
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-silver">
-              <div class="carousel" data-sku="DSEP-SPS-03"><img class="carousel-slide active" itemprop="image" src="products/dsep-sps-03-1.jpg" alt="Lake Blue Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-sps-03-2.jpg" alt="Lake Blue Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-sps-03-4.jpg" alt="Lake Blue Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-sps-03-5.jpg" alt="Lake Blue Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-sps-03-6.jpg" alt="Lake Blue Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/dsep-sps-03-7.jpg" alt="Lake Blue Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-sps-03-8.jpg" alt="Lake Blue Floor Paint Kit, photo 7" loading="lazy" data-idx="6"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button></div></div>
-              <span class="product-finish-tag">Satin</span>
-            </div>
-            <div class="product-body">
-              <div class="product-name" itemprop="name">Lake Blue Floor Paint Kit</div>
-              <div class="product-sku">SKU: <span itemprop="sku">DSEP-SPS-03</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="186.99">186.99</span></span>
-                <span class="unit">/ 5-gallon pail</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" itemprop="description">A water-based, single-component acrylic floor coating in lake blue, built for heavy-traffic concrete with built-in slip resistance.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-                <span class="badge in-stock">In Stock</span>
-              </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1,000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
-              <div class="product-buy" data-sku="DSEP-SPS-03">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="DSEP-SPS-03" data-name="Lake Blue Floor Paint Kit" data-price="186.99" data-unit="/ 5-gallon pail" data-price-id="price_1UlOPn7v9C0npdRuBfpmpSRc">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-smoke">
-              <div class="carousel" data-sku="DSEP-CMB-04"><img class="carousel-slide active" itemprop="image" src="products/dsep-cmb-04-1.jpg" alt="Smoke Grey Floor &amp; Wall Paint Kit — Epoxy-Resin, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-cmb-04-2.jpg" alt="Smoke Grey Floor &amp; Wall Paint Kit — Epoxy-Resin, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-cmb-04-3.jpg" alt="Smoke Grey Floor &amp; Wall Paint Kit — Epoxy-Resin, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-cmb-04-5.jpg" alt="Smoke Grey Floor &amp; Wall Paint Kit — Epoxy-Resin, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-cmb-04-6.jpg" alt="Smoke Grey Floor &amp; Wall Paint Kit — Epoxy-Resin, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/dsep-cmb-04-7.jpg" alt="Smoke Grey Floor &amp; Wall Paint Kit — Epoxy-Resin, photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-cmb-04-8.jpg" alt="Smoke Grey Floor &amp; Wall Paint Kit — Epoxy-Resin, photo 7" loading="lazy" data-idx="6"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button></div></div>
-              <span class="product-finish-tag">Gloss</span>
-            </div>
-            <div class="product-body">
-              <div class="product-name" itemprop="name">Smoke Grey Floor &amp; Wall Paint Kit — Epoxy-Resin</div>
-              <div class="product-sku">SKU: <span itemprop="sku">DSEP-CMB-04</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="176.99">176.99</span></span>
-                <span class="unit">/ 5-gallon kit</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" itemprop="description">A high-gloss smoke grey epoxy-resin floor and wall coating built for heavy vehicle traffic — foot-traffic ready in 3 days, full vehicle traffic in 7.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-                <span class="badge in-stock">In Stock</span>
-              </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>up to 800 sq ft</strong></div><div class="spec"><span>Cure Time</span><strong>3 days (foot) / 7 days (vehicle)</strong></div><div class="spec"><span>Finish</span><strong>Gloss</strong></div></div>
-              <div class="product-buy" data-sku="DSEP-CMB-04">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="DSEP-CMB-04" data-name="Smoke Grey Floor &amp; Wall Paint Kit — Epoxy-Resin" data-price="176.99" data-unit="/ 5-gallon kit" data-price-id="price_1UlOPp7v9C0npdRum3uagCFe">Add to Cart</button>
+              <div class="product-buy" id="acrylicBuy" data-sku="DSEP-ACF-02">
+                <button type="button" class="btn btn-primary add-to-cart-btn" id="acrylicAddBtn" data-sku="DSEP-ACF-02" data-name="Concrete Floor Paint — Acrylic (Smoky Gray)" data-price="186.99" data-unit="/ 5-gallon pail" data-price-id="price_1UlOPm7v9C0npdRuQMA24ddR" data-colour="Smoky Gray">Add to Cart</button>
               </div>
             </div>
           </div>
@@ -2490,9 +2477,8 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
 
           <div class="product-card" id="kitCard" itemscope="" itemtype="https://schema.org/Product">
             <div class="product-swatch sw-white" id="kitSwatch">
-              <div class="carousel" id="kitCarousel" data-managed="true" data-sku="D1DPB30"><img class="carousel-slide active" itemprop="image" src="products/d1dpb30-1.jpg" alt="White Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/d1dpb30-2.jpg" alt="White Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/d1dpb30-3.jpg" alt="White Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/d1dpb30-4.jpg" alt="White Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/d1dpb30-5.jpg" alt="White Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/d1dpb30-6.jpg" alt="White Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
-              <span class="product-finish-tag">Satin</span>
-              <span class="kit-photo-note" id="kitPhotoNote" style="display:none;">Photos coming soon</span>
+              <div class="carousel" id="kitCarousel" data-managed="true" data-sku="D1DPB30"><img class="carousel-slide active" itemprop="image" src="products/d1dpb30-1.jpg" alt="White Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/d1dpb30-2.jpg" alt="White Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/d1dpb30-3.jpg" alt="White Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/d1dpb30-4.jpg" alt="White Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/d1dpb30-5.jpg" alt="White Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/d1dpb30-6.jpg" alt="White Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-cmb-04-8.jpg" alt="Smoke Grey Floor Paint Kit, photo 7" loading="lazy" data-idx="6"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button></div></div>
+              <span class="product-finish-tag" id="kitFinishTag">Satin</span>
             </div>
             <div class="product-body">
               <div class="product-name" id="kitName" itemprop="name">White Floor Paint Kit</div>
@@ -2510,7 +2496,7 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
                 <span class="badge">New</span>
                 <span class="badge in-stock">In Stock</span>
               </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
+              <div class="product-specs" id="kitSpecs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
               <div class="kit-colour-picker" id="kitColourPicker">
                 <div class="kit-colour-label">Colour: <strong id="kitColourName">White</strong></div>
                 <div class="kit-colours" role="radiogroup" aria-label="Choose a colour">
@@ -2519,7 +2505,7 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
                   <button type="button" class="kit-colour-btn sw-smoke" role="radio" aria-checked="false" aria-label="Sea Gray" title="Sea Gray" data-colour="Sea Gray" data-sku="D1CKQ-24" data-price-id="price_1UlMh07v9C0npdRuzKrbx5RL"></button>
                   <button type="button" class="kit-colour-btn sw-charcoal" role="radio" aria-checked="false" aria-label="Gray" title="Gray" data-colour="Gray" data-sku="D1CKQ-32" data-price-id="price_1UlMh17v9C0npdRu8m4795Lz"></button>
                   <button type="button" class="kit-colour-btn sw-amber" role="radio" aria-checked="false" aria-label="Yellow" title="Yellow" data-colour="Yellow" data-sku="D1DPB-V07" data-price-id="price_1UlMh07v9C0npdRu7S2y5LX7"></button>
-                  <button type="button" class="kit-colour-btn sw-silver" role="radio" aria-checked="false" aria-label="Silver Grey — photos coming soon" title="Silver Grey — photos coming soon" data-colour="Silver Grey" data-sku="D1CKQ-14" data-price-id="price_1UlMnE7v9C0npdRuGsNkxcaA"></button>
+                  <button type="button" class="kit-colour-btn sw-smokegrey" role="radio" aria-checked="false" aria-label="Smoke Grey" title="Smoke Grey" data-colour="Smoke Grey" data-sku="DSEP-CMB-04" data-price-id="price_1UlUp57v9C0npdRuLycJHQac"></button>
                 </div>
                 <p class="kit-discount-note">Buy 2+ kits &mdash; every kit after the first is 8% off ($199.63).</p>
               </div>
@@ -3326,19 +3312,23 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
       // ---------- Floor Paint Kit colour picker ----------
       // One card, six colours. Picking a colour swaps the card photos, SKU,
       // name, description and the Add to Cart data (SKU + Stripe price ID).
+      // Smoke Grey (the former standalone Floor & Wall kit) carries its own
+      // description, specs, finish tag and photo list; the other five share
+      // the template description/specs/tag.
       // The kit carousel is managed here, not by the generic carousel code
       // above (it carries data-managed="true" and is skipped there).
-      // Silver Grey photos (products/d1ckq-14-1.jpg ... -6.jpg) are NOT
-      // uploaded yet: until they are, its carousel falls back to the silver
-      // swatch and a "Photos coming soon" badge is shown.
       (function () {
         var COLOURS = [
-          { name: "White", sku: "D1DPB30", swatch: "sw-white", priceId: "price_1UlMgA7v9C0npdRu88Pqi1MO", descColour: "White", photos: true },
-          { name: "Black", sku: "D1CKQ-35", swatch: "sw-black", priceId: "price_1UlMh07v9C0npdRu5G8pIJOY", descColour: "Black", photos: true },
-          { name: "Gray", sku: "D1CKQ-32", swatch: "sw-charcoal", priceId: "price_1UlMh17v9C0npdRu8m4795Lz", descColour: "Gray (dark slate)", photos: true },
-          { name: "Sea Gray", sku: "D1CKQ-24", swatch: "sw-smoke", priceId: "price_1UlMh07v9C0npdRuzKrbx5RL", descColour: "Sea Gray", photos: true },
-          { name: "Yellow", sku: "D1DPB-V07", swatch: "sw-amber", priceId: "price_1UlMh07v9C0npdRu7S2y5LX7", descColour: "Yellow", photos: true },
-          { name: "Silver Grey", sku: "D1CKQ-14", swatch: "sw-silver", priceId: "price_1UlMnE7v9C0npdRuGsNkxcaA", descColour: "Silver Grey", photos: false }
+          { name: "White", sku: "D1DPB30", swatch: "sw-white", priceId: "price_1UlMgA7v9C0npdRu88Pqi1MO", descColour: "White" },
+          { name: "Black", sku: "D1CKQ-35", swatch: "sw-black", priceId: "price_1UlMh07v9C0npdRu5G8pIJOY", descColour: "Black" },
+          { name: "Gray", sku: "D1CKQ-32", swatch: "sw-charcoal", priceId: "price_1UlMh17v9C0npdRu8m4795Lz", descColour: "Gray (dark slate)" },
+          { name: "Sea Gray", sku: "D1CKQ-24", swatch: "sw-smoke", priceId: "price_1UlMh07v9C0npdRuzKrbx5RL", descColour: "Sea Gray" },
+          { name: "Yellow", sku: "D1DPB-V07", swatch: "sw-amber", priceId: "price_1UlMh07v9C0npdRu7S2y5LX7", descColour: "Yellow" },
+          { name: "Smoke Grey", sku: "DSEP-CMB-04", swatch: "sw-smokegrey", priceId: "price_1UlUp57v9C0npdRuLycJHQac",
+            desc: "A high-gloss smoke grey epoxy-resin floor and wall coating built for heavy vehicle traffic — foot-traffic ready in 3 days, full vehicle traffic in 7.",
+            finishTag: "Gloss",
+            specs: "<div class=\"spec\"><span>Size</span><strong>5 Gallon</strong></div><div class=\"spec\"><span>Coverage</span><strong>up to 800 sq ft</strong></div><div class=\"spec\"><span>Cure Time</span><strong>3 days (foot) / 7 days (vehicle)</strong></div><div class=\"spec\"><span>Finish</span><strong>Gloss</strong></div>",
+            photos: ["products/dsep-cmb-04-1.jpg", "products/dsep-cmb-04-2.jpg", "products/dsep-cmb-04-3.jpg", "products/dsep-cmb-04-5.jpg", "products/dsep-cmb-04-6.jpg", "products/dsep-cmb-04-7.jpg", "products/dsep-cmb-04-8.jpg"] }
         ];
         var DESC_TAIL = ", 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages & basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days \u2014 fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.";
 
@@ -3349,12 +3339,31 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
         var nameEl = document.getElementById("kitName");
         var skuEl = document.getElementById("kitSku");
         var descEl = document.getElementById("kitDesc");
+        var specsEl = document.getElementById("kitSpecs");
+        var finishTagEl = document.getElementById("kitFinishTag");
+        var defaultSpecs = specsEl.innerHTML;
+        var defaultFinishTag = finishTagEl.textContent;
         var colourNameEl = document.getElementById("kitColourName");
-        var photoNoteEl = document.getElementById("kitPhotoNote");
         var buyWrap = document.getElementById("kitBuy");
         var addBtn = document.getElementById("kitAddBtn");
         var pickerBtns = Array.prototype.slice.call(
           document.querySelectorAll("#kitColourPicker .kit-colour-btn"));
+
+        // The generic description clamp above only adds a "More" button at
+        // page load; Smoke Grey's description is far shorter than the kit
+        // template, so this card manages its own button on every switch.
+        var moreBtn = descEl.nextElementSibling;
+        if (!moreBtn || !moreBtn.classList.contains("desc-more")) {
+          moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.className = "desc-more";
+          moreBtn.textContent = "More";
+          descEl.insertAdjacentElement("afterend", moreBtn);
+          moreBtn.addEventListener("click", function () {
+            var open = descEl.classList.toggle("is-open");
+            moreBtn.textContent = open ? "Less" : "More";
+          });
+        }
 
         var slides = [], dots = [], failed = [], currentSlide = 0;
 
@@ -3393,18 +3402,28 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
           showSlide(valid[pos]);
         }
         function updateCarousel(colour) {
-          // The 6 slide <img> elements stay put (so the photo-zoom click
+          // The 7 slide <img> elements stay put (so the photo-zoom click
           // handlers bound at page load keep working); only their sources
-          // change. Failed/visibility state is reset for the new colour.
+          // change. Five colours have 6 photos, Smoke Grey has 7 — slots
+          // beyond the selected colour's photo count are hidden.
+          // Failed/visibility state is reset for the new colour.
+          var photos = colour.photos || [0, 1, 2, 3, 4, 5].map(function (i) {
+            return slideSrc(colour, i);
+          });
           slides.forEach(function (img, i) {
-            img.setAttribute("src", slideSrc(colour, i));
-            img.setAttribute("alt", colour.name + " Floor Paint Kit, photo " + (i + 1));
-            img.style.display = "";
+            if (i < photos.length) {
+              img.setAttribute("src", photos[i]);
+              img.setAttribute("alt", colour.name + " Floor Paint Kit, photo " + (i + 1));
+              img.style.display = "";
+              failed[i] = false;
+            } else {
+              img.style.display = "none";
+              failed[i] = true;
+            }
             img.classList.toggle("active", i === 0);
-            failed[i] = false;
           });
           dots.forEach(function (d, i) {
-            d.style.display = "";
+            d.style.display = i < photos.length ? "" : "none";
             d.classList.toggle("active", i === 0);
           });
           carousel.classList.remove("no-photos", "single-photo");
@@ -3417,7 +3436,14 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
           buyWrap.setAttribute("data-sku", colour.sku);
           nameEl.textContent = colour.name + " Floor Paint Kit";
           skuEl.textContent = colour.sku;
-          descEl.textContent = "Professional Floor Paint Kit \u2014 " + colour.descColour + DESC_TAIL;
+          descEl.textContent = colour.desc ||
+            ("Professional Floor Paint Kit \u2014 " + colour.descColour + DESC_TAIL);
+          descEl.classList.remove("is-open");
+          moreBtn.textContent = "More";
+          moreBtn.style.display =
+            descEl.scrollHeight > descEl.clientHeight + 1 ? "" : "none";
+          specsEl.innerHTML = colour.specs || defaultSpecs;
+          finishTagEl.textContent = colour.finishTag || defaultFinishTag;
           colourNameEl.textContent = colour.name;
           addBtn.setAttribute("data-sku", colour.sku);
           addBtn.setAttribute("data-name", colour.name + " Floor Paint Kit");
@@ -3430,7 +3456,6 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
             b.classList.toggle("selected", on);
             b.setAttribute("aria-checked", on ? "true" : "false");
           });
-          photoNoteEl.style.display = colour.photos ? "none" : "block";
           updateCarousel(colour);
         }
 
@@ -3445,7 +3470,7 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
         // only their image sources change per colour).
         slides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
         dots = Array.prototype.slice.call(carousel.querySelectorAll(".dot"));
-        failed = [false, false, false, false, false, false];
+        failed = slides.map(function () { return false; });
         slides.forEach(function (img, i) {
           img.addEventListener("error", function () {
             failed[i] = true;
@@ -3699,6 +3724,229 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
         });
 
         selectVariant(VARIANTS[0]); // default: White
+      })();
+    </script>
+
+
+    <script>
+      // ---------- Concrete Floor Paint (Acrylic) colour picker ----------
+      // One card, two colours (Smoky Gray / Lake Blue) — the same
+      // single-component acrylic paint. Picking a colour swaps the card
+      // photos, name, SKU, description and the Add to Cart data (SKU +
+      // Stripe price ID). Price, unit, specs and finish tag are identical
+      // for both colours and are re-applied on every switch anyway.
+      // The acrylic carousel is managed here, not by the generic carousel
+      // code above (it carries data-managed="true" and is skipped there).
+      (function () {
+        var VARIANTS = [
+                  {
+                            "colour": "Smoky Gray",
+                            "cartName": "Concrete Floor Paint \u2014 Acrylic (Smoky Gray)",
+                            "sku": "DSEP-ACF-02",
+                            "swatch": "sw-silver",
+                            "priceId": "price_1UlOPm7v9C0npdRuQMA24ddR",
+                            "price": "186.99",
+                            "unit": "/ 5-gallon pail",
+                            "finishTag": "Satin",
+                            "desc": "Single-component, no-mix acrylic concrete coating in silver gray \u2014 a water- and slip-resistant satin finish for garages, basements, and pool decks, indoors or out.",
+                            "specs": "<div class=\"spec\"><span>Size</span><strong>5 Gallon</strong></div><div class=\"spec\"><span>Coverage</span><strong>800\u20131,000 sq ft</strong></div><div class=\"spec\"><span>Full Cure</span><strong>5 days</strong></div><div class=\"spec\"><span>Finish</span><strong>Satin</strong></div>",
+                            "photos": [
+                                      "products/dsep-acf-02-1.jpg",
+                                      "products/dsep-acf-02-3.jpg",
+                                      "products/dsep-acf-02-4.jpg",
+                                      "products/dsep-acf-02-5.jpg",
+                                      "products/dsep-acf-02-6.jpg",
+                                      "products/dsep-acf-02-7.jpg",
+                                      "products/dsep-acf-02-8.jpg"
+                            ]
+                  },
+                  {
+                            "colour": "Lake Blue",
+                            "cartName": "Concrete Floor Paint \u2014 Acrylic (Lake Blue)",
+                            "sku": "DSEP-SPS-03",
+                            "swatch": "sw-lake",
+                            "priceId": "price_1UlOPn7v9C0npdRuBfpmpSRc",
+                            "price": "186.99",
+                            "unit": "/ 5-gallon pail",
+                            "finishTag": "Satin",
+                            "desc": "A water-based, single-component acrylic floor coating in lake blue, built for heavy-traffic concrete with built-in slip resistance.",
+                            "specs": "<div class=\"spec\"><span>Size</span><strong>5 Gallon</strong></div><div class=\"spec\"><span>Coverage</span><strong>800\u20131,000 sq ft</strong></div><div class=\"spec\"><span>Full Cure</span><strong>5 days</strong></div><div class=\"spec\"><span>Finish</span><strong>Satin</strong></div>",
+                            "photos": [
+                                      "products/dsep-sps-03-1.jpg",
+                                      "products/dsep-sps-03-2.jpg",
+                                      "products/dsep-sps-03-4.jpg",
+                                      "products/dsep-sps-03-5.jpg",
+                                      "products/dsep-sps-03-6.jpg",
+                                      "products/dsep-sps-03-7.jpg",
+                                      "products/dsep-sps-03-8.jpg"
+                            ]
+                  }
+        ];
+
+        var card = document.getElementById("acrylicCard");
+        if (!card) return;
+        var swatchEl = document.getElementById("acrylicSwatch");
+        var carousel = document.getElementById("acrylicCarousel");
+        var nameEl = document.getElementById("acrylicName");
+        var skuEl = document.getElementById("acrylicSku");
+        var priceEl = document.getElementById("acrylicPrice");
+        var unitEl = document.getElementById("acrylicUnit");
+        var descEl = document.getElementById("acrylicDesc");
+        var specsEl = document.getElementById("acrylicSpecs");
+        var finishTagEl = document.getElementById("acrylicFinishTag");
+        var colourNameEl = document.getElementById("acrylicColourName");
+        var buyWrap = document.getElementById("acrylicBuy");
+        var addBtn = document.getElementById("acrylicAddBtn");
+        var pickerBtns = Array.prototype.slice.call(
+          document.querySelectorAll("#acrylicColourPicker .acrylic-colour-btn"));
+
+        // The generic description clamp above only adds a "More" button at
+        // page load, so this card manages its own button on every switch
+        // (same approach as the spray card).
+        var moreBtn = descEl.nextElementSibling;
+        if (!moreBtn || !moreBtn.classList.contains("desc-more")) {
+          moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.className = "desc-more";
+          moreBtn.textContent = "More";
+          descEl.insertAdjacentElement("afterend", moreBtn);
+          moreBtn.addEventListener("click", function () {
+            var open = descEl.classList.toggle("is-open");
+            moreBtn.textContent = open ? "Less" : "More";
+          });
+        }
+
+        var slides = [], dots = [], failed = [], currentSlide = 0;
+
+        function validIndexes() {
+          var idxs = [];
+          slides.forEach(function (s, i) { if (!failed[i]) idxs.push(i); });
+          return idxs;
+        }
+        function refreshState() {
+          var valid = validIndexes();
+          dots.forEach(function (d, i) { d.style.display = failed[i] ? "none" : ""; });
+          if (valid.length === 0) {
+            carousel.classList.add("no-photos");
+          } else if (valid.length === 1) {
+            carousel.classList.add("single-photo");
+          } else {
+            carousel.classList.remove("single-photo");
+          }
+        }
+        function showSlide(i) {
+          var valid = validIndexes();
+          if (valid.length === 0) return;
+          if (valid.indexOf(i) === -1) i = valid[0];
+          currentSlide = i;
+          slides.forEach(function (s, idx) { s.classList.toggle("active", idx === currentSlide); });
+          dots.forEach(function (d, idx) { d.classList.toggle("active", idx === currentSlide); });
+        }
+        function step(dir) {
+          var valid = validIndexes();
+          if (valid.length < 2) return;
+          var pos = valid.indexOf(currentSlide);
+          pos = (pos + dir + valid.length) % valid.length;
+          showSlide(valid[pos]);
+        }
+        function updateCarousel(variant) {
+          // The 7 slide <img> elements stay put (so the photo-zoom click
+          // handlers bound at page load keep working); only their sources
+          // change. Failed/visibility state is reset for the new colour.
+          slides.forEach(function (img, i) {
+            if (i < variant.photos.length) {
+              img.setAttribute("src", variant.photos[i]);
+              img.setAttribute("alt", variant.cartName + ", photo " + (i + 1));
+              img.style.display = "";
+              failed[i] = false;
+            } else {
+              img.style.display = "none";
+              failed[i] = true;
+            }
+            img.classList.toggle("active", i === 0);
+          });
+          dots.forEach(function (d, i) {
+            d.style.display = i < variant.photos.length ? "" : "none";
+            d.classList.toggle("active", i === 0);
+          });
+          carousel.classList.remove("no-photos", "single-photo");
+          currentSlide = 0;
+          refreshState();
+        }
+        function selectVariant(variant) {
+          swatchEl.className = "product-swatch " + variant.swatch;
+          carousel.setAttribute("data-sku", variant.sku);
+          buyWrap.setAttribute("data-sku", variant.sku);
+          nameEl.textContent = variant.cartName;
+          skuEl.textContent = variant.sku;
+          priceEl.textContent = variant.price;
+          priceEl.setAttribute("content", variant.price);
+          unitEl.textContent = variant.unit;
+          descEl.textContent = variant.desc;
+          descEl.classList.remove("is-open");
+          moreBtn.textContent = "More";
+          moreBtn.style.display =
+            descEl.scrollHeight > descEl.clientHeight + 1 ? "" : "none";
+          specsEl.innerHTML = variant.specs;
+          finishTagEl.textContent = variant.finishTag;
+          colourNameEl.textContent = variant.colour;
+          addBtn.setAttribute("data-sku", variant.sku);
+          addBtn.setAttribute("data-name", variant.cartName);
+          addBtn.setAttribute("data-price", variant.price);
+          addBtn.setAttribute("data-unit", variant.unit);
+          addBtn.setAttribute("data-price-id", variant.priceId);
+          addBtn.setAttribute("data-colour", variant.colour);
+          pickerBtns.forEach(function (b) {
+            var on = b.getAttribute("data-colour") === variant.colour;
+            b.classList.toggle("selected", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          updateCarousel(variant);
+        }
+
+        pickerBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var colour = b.getAttribute("data-colour");
+            VARIANTS.forEach(function (v) { if (v.colour === colour) selectVariant(v); });
+          });
+        });
+
+        // Wire the acrylic carousel once (slides/dots/arrows are persistent
+        // — only their image sources change per colour).
+        slides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
+        dots = Array.prototype.slice.call(carousel.querySelectorAll(".dot"));
+        failed = slides.map(function () { return false; });
+        slides.forEach(function (img, i) {
+          img.addEventListener("error", function () {
+            failed[i] = true;
+            img.style.display = "none";
+            refreshState();
+            if (currentSlide === i) showSlide(validIndexes()[0]);
+          });
+        });
+        var prevBtn = carousel.querySelector(".carousel-arrow.prev");
+        var nextBtn = carousel.querySelector(".carousel-arrow.next");
+        if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
+        if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
+        dots.forEach(function (d) {
+          d.addEventListener("click", function () {
+            showSlide(parseInt(d.getAttribute("data-idx"), 10));
+          });
+        });
+
+        // Touch swipe (attached once).
+        var touchStartX = null;
+        carousel.addEventListener("touchstart", function (e) {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        carousel.addEventListener("touchend", function (e) {
+          if (touchStartX === null) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) step(dx > 0 ? -1 : 1);
+          touchStartX = null;
+        });
+
+        selectVariant(VARIANTS[0]); // default: Smoky Gray
       })();
     </script>
 
