@@ -1783,6 +1783,21 @@
           linear-gradient(135deg, #7a7d80, #3f4245);
       }
 
+
+      /* ---------- Ceramic Tile & Tub Refinishing Kit colour picker ---------- */
+      .ceramic-colour-picker { margin: 14px 0 4px; }
+      .ceramic-colour-label { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+      .ceramic-colours { display: flex; gap: 10px; flex-wrap: wrap; }
+      .ceramic-colour-btn {
+        width: 34px; height: 34px; border-radius: 50%;
+        border: 2px solid #ccc; cursor: pointer; padding: 0;
+      }
+      .ceramic-colour-btn:hover { border-color: #1f1f1f; }
+      .ceramic-colour-btn.selected {
+        border-color: #1f1f1f;
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1f1f1f;
+      }
+
       /* ---------- Social Links ---------- */
       .social-row {
         display: flex;
@@ -2362,30 +2377,37 @@
             </div>
           </div>
 
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-black">
-              <div class="carousel" data-sku="DSEP-FGQ-05"><img class="carousel-slide active" itemprop="image" src="products/dsep-fgq-05-1.jpg" alt="Black Ceramic Tile &amp; Tub Refinishing Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-fgq-05-2.jpg" alt="Black Ceramic Tile &amp; Tub Refinishing Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-fgq-05-3.jpg" alt="Black Ceramic Tile &amp; Tub Refinishing Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-fgq-05-4.jpg" alt="Black Ceramic Tile &amp; Tub Refinishing Kit, photo 4" loading="lazy" data-idx="3"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button></div></div>
-              <span class="product-finish-tag">Refinishing Kit</span>
+          <div class="product-card" id="ceramicCard" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch sw-black" id="ceramicSwatch">
+              <div class="carousel" id="ceramicCarousel" data-managed="true" data-sku="DSEP-FGQ-05"><img class="carousel-slide active" itemprop="image" src="products/dsep-fgq-05-1.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Black), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" itemprop="image" src="products/dsep-fgq-05-2.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Black), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" itemprop="image" src="products/dsep-fgq-05-3.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Black), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" itemprop="image" src="products/dsep-fgq-05-4.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Black), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-gct-01-7-5.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Grey), photo 5" loading="lazy" data-idx="4" style="display:none"><img class="carousel-slide" src="products/dsep-gct-01-7-6.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Grey), photo 6" loading="lazy" data-idx="5" style="display:none"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5" style="display:none"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6" style="display:none"></button></div></div>
+              <span class="product-finish-tag" id="ceramicFinishTag">Refinishing Kit</span>
             </div>
             <div class="product-body">
-              <div class="product-name" itemprop="name">Black Ceramic Tile &amp; Tub Refinishing Kit</div>
-              <div class="product-sku">SKU: <span itemprop="sku">DSEP-FGQ-05</span></div>
+              <div class="product-name" id="ceramicName" itemprop="name">Ceramic Tile &amp; Tub Refinishing Kit (Black)</div>
+              <div class="product-sku">SKU: <span itemprop="sku" id="ceramicSku">DSEP-FGQ-05</span></div>
               <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="31.80">31.80</span></span>
-                <span class="unit">/ kit</span>
+                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" id="ceramicPrice" content="31.80">31.80</span></span>
+                <span class="unit" id="ceramicUnit">/ kit</span>
                 <link itemprop="availability" href="https://schema.org/InStock">
                 <link itemprop="itemCondition" href="https://schema.org/NewCondition">
                 <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
               </div>
-              <p class="product-desc" itemprop="description">A brush-on black refinishing kit for ceramic tile, tubs, sinks, and countertops — includes curing agent, with a second coat applied 24 hours after the first.</p>
+              <p class="product-desc" id="ceramicDesc" itemprop="description">A brush-on black refinishing kit for ceramic tile, tubs, sinks, and countertops — includes curing agent, with a second coat applied 24 hours after the first.</p>
               <div class="product-meta">
                 <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
                 <span class="badge">New</span>
                 <span class="badge in-stock">In Stock</span>
               </div>
-              <div class="product-specs"><div class="spec"><span>Includes</span><strong>Paint + curing agent</strong></div><div class="spec"><span>Coverage</span><strong>~50–60 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>7+ days</strong></div><div class="spec"><span>Finish</span><strong>Gloss</strong></div></div>
-              <div class="product-buy" data-sku="DSEP-FGQ-05">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="DSEP-FGQ-05" data-name="Black Ceramic Tile &amp; Tub Refinishing Kit" data-price="31.80" data-unit="/ kit" data-price-id="price_1UlOPq7v9C0npdRuml3Ejl45">Add to Cart</button>
+              <div class="product-specs" id="ceramicSpecs"><div class="spec"><span>Includes</span><strong>Paint + curing agent</strong></div><div class="spec"><span>Coverage</span><strong>~50–60 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>7+ days</strong></div><div class="spec"><span>Finish</span><strong>Gloss</strong></div></div>
+              <div class="ceramic-colour-picker" id="ceramicColourPicker">
+                <div class="ceramic-colour-label">Colour: <strong id="ceramicColourName">Black</strong></div>
+                <div class="ceramic-colours" role="radiogroup" aria-label="Choose a colour">
+                  <button type="button" class="ceramic-colour-btn sw-black selected" role="radio" aria-checked="true" aria-label="Black" title="Black" data-colour="Black" data-sku="DSEP-FGQ-05" data-price-id="price_1UlOPq7v9C0npdRuml3Ejl45" data-colour="Black"></button>
+                  <button type="button" class="ceramic-colour-btn sw-silver" role="radio" aria-checked="false" aria-label="Grey" title="Grey" data-colour="Grey" data-sku="DSEP-GCT-01-7" data-price-id="price_1UlOPs7v9C0npdRuVPN7YKfX"></button>
+                </div>
+              </div>
+              <div class="product-buy" id="ceramicBuy" data-sku="DSEP-FGQ-05">
+                <button type="button" class="btn btn-primary add-to-cart-btn" id="ceramicAddBtn" data-sku="DSEP-FGQ-05" data-name="Ceramic Tile &amp; Tub Refinishing Kit (Black)" data-price="31.80" data-unit="/ kit" data-price-id="price_1UlOPq7v9C0npdRuml3Ejl45">Add to Cart</button>
               </div>
             </div>
           </div>
@@ -2418,36 +2440,6 @@
             </div>
           </div>
         <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-silver">
-              <div class="carousel" data-sku="DSEP-GCT-01-7"><img class="carousel-slide active" itemprop="image" src="products/dsep-gct-01-7-1.jpg" alt="Grey Ceramic Tile &amp; Tub Paint Refinishing Kit 32Oz, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-gct-01-7-2.jpg" alt="Grey Ceramic Tile &amp; Tub Paint Refinishing Kit 32Oz, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-gct-01-7-3.jpg" alt="Grey Ceramic Tile &amp; Tub Paint Refinishing Kit 32Oz, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-gct-01-7-4.jpg" alt="Grey Ceramic Tile &amp; Tub Paint Refinishing Kit 32Oz, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-gct-01-7-5.jpg" alt="Grey Ceramic Tile &amp; Tub Paint Refinishing Kit 32Oz, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/dsep-gct-01-7-6.jpg" alt="Grey Ceramic Tile &amp; Tub Paint Refinishing Kit 32Oz, photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
-              <span class="product-finish-tag">High-Gloss</span>
-            </div>
-            <div class="product-body">
-              <div class="product-name" itemprop="name">Grey Ceramic Tile &amp; Tub Paint Refinishing Kit 32Oz</div>
-              <div class="product-sku">SKU: <span itemprop="sku">DSEP-GCT-01-7</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="31.99">31.99</span></span>
-                <span class="unit">32 Fluid Ounces/ unit</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" itemprop="description">REMODEL IT YOURSELF: No need to hire a spendy expert. This refinishing kit takes the expense out of bathtub improvement. Perfect for renters, apartment dwellers, and residential or commercial tubs, sinks, showers.
-NON-TOXIC: Fumes-free and made without harmful chemicals long-lasting, odorless, Its thick, full-seal coating restores tub surfaces to a “like new” bright gloss.
-STEP-BY-STEP DEMO VIDEOS: Free videos take the mystery out of re-glazing. We guide you through the prep, the application, and finishing steps. If you can follow instructions, you can DIY recast your tub in 2 to 4 hours.
-KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foam roller with covers, and easy-pouring, safe-to-use 2K enamel.
-24-HOUR CURE TIME: After applying, it takes 24 hours to “set” before using your tub/shower. Maintain 72 degrees Fahrenheit in bathroom for shortest cure. In lower temps, it will take longer to set.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-                <span class="badge in-stock">In Stock</span>
-              </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>32 Fl Oz (Pack of 1)</strong></div><div class="spec"><span>Special Feature</span><strong>Low Odor</strong></div><div class="spec"><span>Coverage</span><strong>50-60sq.ft</strong></div><div class="spec"><span>Dry Time In Hours</span><strong>48</strong></div></div>
-              <div class="product-buy" data-sku="DSEP-GCT-01-7">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="DSEP-GCT-01-7" data-name="Grey Ceramic Tile &amp; Tub Paint Refinishing Kit 32Oz" data-price="31.99" data-unit="32 Fluid Ounces/ unit" data-price-id="price_1UlOPs7v9C0npdRuVPN7YKfX">Add to Cart</button>
-              </div>
-            </div>
-          </div><div class="product-card" itemscope="" itemtype="https://schema.org/Product">
             <div class="product-swatch sw-black">
               <div class="carousel" data-sku="DSEP-NEW-09"><img class="carousel-slide active" itemprop="image" src="products/dsep-new-09-1.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-new-09-2.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-new-09-3.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-new-09-4.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-new-09-5.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/dsep-new-09-6.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-new-09-7.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 7" loading="lazy" data-idx="6"><img class="carousel-slide" src="products/dsep-new-09-8.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 8" loading="lazy" data-idx="7"><img class="carousel-slide" src="products/dsep-new-09-9.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 9" loading="lazy" data-idx="8"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button><button type="button" class="dot" data-idx="7" aria-label="Photo 8"></button><button type="button" class="dot" data-idx="8" aria-label="Photo 9"></button></div></div>
               <span class="product-finish-tag">High-Gloss</span>
@@ -3947,6 +3939,223 @@ KIT CONTAINS EVERY TOOL YOU NEED: Our tub &amp; sink remodeling kits include foa
         });
 
         selectVariant(VARIANTS[0]); // default: Smoky Gray
+      })();
+    </script>
+
+
+    <script>
+      // ---------- Ceramic Tile & Tub Refinishing Kit colour picker ----------
+      // One card, two colours (Black / Grey). Picking a colour swaps the
+      // card photos, name, SKU, price, unit, description, specs, finish
+      // tag, swatch and the Add to Cart data (SKU + Stripe price ID).
+      // The ceramic carousel is managed here, not by the generic carousel
+      // code above (it carries data-managed="true" and is skipped there).
+      (function () {
+        var VARIANTS = [
+                  {
+                                    "colour": "Black",
+                                    "cartName": "Ceramic Tile & Tub Refinishing Kit (Black)",
+                                    "sku": "DSEP-FGQ-05",
+                                    "swatch": "sw-black",
+                                    "priceId": "price_1UlOPq7v9C0npdRuml3Ejl45",
+                                    "price": "31.80",
+                                    "unit": "/ kit",
+                                    "finishTag": "Refinishing Kit",
+                                    "desc": "A brush-on black refinishing kit for ceramic tile, tubs, sinks, and countertops \u2014 includes curing agent, with a second coat applied 24 hours after the first.",
+                                    "specs": "<div class=\"spec\"><span>Includes</span><strong>Paint + curing agent</strong></div><div class=\"spec\"><span>Coverage</span><strong>~50\u201360 sq ft</strong></div><div class=\"spec\"><span>Full Cure</span><strong>7+ days</strong></div><div class=\"spec\"><span>Finish</span><strong>Gloss</strong></div>",
+                                    "photos": [
+                                                      "products/dsep-fgq-05-1.jpg",
+                                                      "products/dsep-fgq-05-2.jpg",
+                                                      "products/dsep-fgq-05-3.jpg",
+                                                      "products/dsep-fgq-05-4.jpg"
+                                    ]
+                  },
+                  {
+                                    "colour": "Grey",
+                                    "cartName": "Ceramic Tile & Tub Refinishing Kit (Grey)",
+                                    "sku": "DSEP-GCT-01-7",
+                                    "swatch": "sw-silver",
+                                    "priceId": "price_1UlOPs7v9C0npdRuVPN7YKfX",
+                                    "price": "31.99",
+                                    "unit": "32 Fluid Ounces/ unit",
+                                    "finishTag": "High-Gloss",
+                                    "desc": "REMODEL IT YOURSELF: No need to hire a spendy expert. This refinishing kit takes the expense out of bathtub improvement. Perfect for renters, apartment dwellers, and residential or commercial tubs, sinks, showers.\nNON-TOXIC: Fumes-free and made without harmful chemicals long-lasting, odorless, Its thick, full-seal coating restores tub surfaces to a \u201clike new\u201d bright gloss.\nSTEP-BY-STEP DEMO VIDEOS: Free videos take the mystery out of re-glazing. We guide you through the prep, the application, and finishing steps. If you can follow instructions, you can DIY recast your tub in 2 to 4 hours.\nKIT CONTAINS EVERY TOOL YOU NEED: Our tub & sink remodeling kits include foam roller with covers, and easy-pouring, safe-to-use 2K enamel.\n24-HOUR CURE TIME: After applying, it takes 24 hours to \u201cset\u201d before using your tub/shower. Maintain 72 degrees Fahrenheit in bathroom for shortest cure. In lower temps, it will take longer to set.",
+                                    "specs": "<div class=\"spec\"><span>Size</span><strong>32 Fl Oz (Pack of 1)</strong></div><div class=\"spec\"><span>Special Feature</span><strong>Low Odor</strong></div><div class=\"spec\"><span>Coverage</span><strong>50-60sq.ft</strong></div><div class=\"spec\"><span>Dry Time In Hours</span><strong>48</strong></div>",
+                                    "photos": [
+                                                      "products/dsep-gct-01-7-1.jpg",
+                                                      "products/dsep-gct-01-7-2.jpg",
+                                                      "products/dsep-gct-01-7-3.jpg",
+                                                      "products/dsep-gct-01-7-4.jpg",
+                                                      "products/dsep-gct-01-7-5.jpg",
+                                                      "products/dsep-gct-01-7-6.jpg"
+                                    ]
+                  }
+];
+
+        var card = document.getElementById("ceramicCard");
+        if (!card) return;
+        var swatchEl = document.getElementById("ceramicSwatch");
+        var carousel = document.getElementById("ceramicCarousel");
+        var nameEl = document.getElementById("ceramicName");
+        var skuEl = document.getElementById("ceramicSku");
+        var priceEl = document.getElementById("ceramicPrice");
+        var unitEl = document.getElementById("ceramicUnit");
+        var descEl = document.getElementById("ceramicDesc");
+        var specsEl = document.getElementById("ceramicSpecs");
+        var finishTagEl = document.getElementById("ceramicFinishTag");
+        var colourNameEl = document.getElementById("ceramicColourName");
+        var buyWrap = document.getElementById("ceramicBuy");
+        var addBtn = document.getElementById("ceramicAddBtn");
+        var pickerBtns = Array.prototype.slice.call(
+          document.querySelectorAll("#ceramicColourPicker .ceramic-colour-btn"));
+
+        // The generic description clamp above only adds a "More" button at
+        // page load, so this card manages its own button on every switch
+        // (same approach as the spray/acrylic cards).
+        var moreBtn = descEl.nextElementSibling;
+        if (!moreBtn || !moreBtn.classList.contains("desc-more")) {
+          moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.className = "desc-more";
+          moreBtn.textContent = "More";
+          descEl.insertAdjacentElement("afterend", moreBtn);
+          moreBtn.addEventListener("click", function () {
+            var open = descEl.classList.toggle("is-open");
+            moreBtn.textContent = open ? "Less" : "More";
+          });
+        }
+
+        var slides = [], dots = [], failed = [], currentSlide = 0;
+
+        function validIndexes() {
+          var idxs = [];
+          slides.forEach(function (s, i) { if (!failed[i]) idxs.push(i); });
+          return idxs;
+        }
+        function refreshState() {
+          var valid = validIndexes();
+          dots.forEach(function (d, i) { d.style.display = failed[i] ? "none" : ""; });
+          if (valid.length === 0) {
+            carousel.classList.add("no-photos");
+          } else if (valid.length === 1) {
+            carousel.classList.add("single-photo");
+          } else {
+            carousel.classList.remove("single-photo");
+          }
+        }
+        function showSlide(i) {
+          var valid = validIndexes();
+          if (valid.length === 0) return;
+          if (valid.indexOf(i) === -1) i = valid[0];
+          currentSlide = i;
+          slides.forEach(function (s, idx) { s.classList.toggle("active", idx === currentSlide); });
+          dots.forEach(function (d, idx) { d.classList.toggle("active", idx === currentSlide); });
+        }
+        function step(dir) {
+          var valid = validIndexes();
+          if (valid.length < 2) return;
+          var pos = valid.indexOf(currentSlide);
+          pos = (pos + dir + valid.length) % valid.length;
+          showSlide(valid[pos]);
+        }
+        function updateCarousel(variant) {
+          // The 6 slide <img> elements stay put (so the photo-zoom click
+          // handlers bound at page load keep working); only their sources
+          // change. Failed/visibility state is reset for the new colour.
+          slides.forEach(function (img, i) {
+            if (i < variant.photos.length) {
+              img.setAttribute("src", variant.photos[i]);
+              img.setAttribute("alt", variant.cartName + ", photo " + (i + 1));
+              img.style.display = "";
+              failed[i] = false;
+            } else {
+              img.style.display = "none";
+              failed[i] = true;
+            }
+            img.classList.toggle("active", i === 0);
+          });
+          dots.forEach(function (d, i) {
+            d.style.display = i < variant.photos.length ? "" : "none";
+            d.classList.toggle("active", i === 0);
+          });
+          carousel.classList.remove("no-photos", "single-photo");
+          currentSlide = 0;
+          refreshState();
+        }
+        function selectVariant(variant) {
+          swatchEl.className = "product-swatch " + variant.swatch;
+          carousel.setAttribute("data-sku", variant.sku);
+          buyWrap.setAttribute("data-sku", variant.sku);
+          nameEl.textContent = variant.cartName;
+          skuEl.textContent = variant.sku;
+          priceEl.textContent = variant.price;
+          priceEl.setAttribute("content", variant.price);
+          unitEl.textContent = variant.unit;
+          descEl.textContent = variant.desc;
+          descEl.classList.remove("is-open");
+          moreBtn.textContent = "More";
+          moreBtn.style.display =
+            descEl.scrollHeight > descEl.clientHeight + 1 ? "" : "none";
+          specsEl.innerHTML = variant.specs;
+          finishTagEl.textContent = variant.finishTag;
+          colourNameEl.textContent = variant.colour;
+          addBtn.setAttribute("data-sku", variant.sku);
+          addBtn.setAttribute("data-name", variant.cartName);
+          addBtn.setAttribute("data-price", variant.price);
+          addBtn.setAttribute("data-unit", variant.unit);
+          addBtn.setAttribute("data-price-id", variant.priceId);
+          addBtn.setAttribute("data-colour", variant.colour);
+          pickerBtns.forEach(function (b) {
+            var on = b.getAttribute("data-colour") === variant.colour;
+            b.classList.toggle("selected", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          updateCarousel(variant);
+        }
+
+        pickerBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var colour = b.getAttribute("data-colour");
+            VARIANTS.forEach(function (v) { if (v.colour === colour) selectVariant(v); });
+          });
+        });
+
+        // Wire the ceramic carousel once (slides/dots/arrows are persistent
+        // — only their image sources change per colour).
+        slides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
+        dots = Array.prototype.slice.call(carousel.querySelectorAll(".dot"));
+        failed = slides.map(function () { return false; });
+        slides.forEach(function (img, i) {
+          img.addEventListener("error", function () {
+            failed[i] = true;
+            img.style.display = "none";
+            refreshState();
+            if (currentSlide === i) showSlide(validIndexes()[0]);
+          });
+        });
+        var prevBtn = carousel.querySelector(".carousel-arrow.prev");
+        var nextBtn = carousel.querySelector(".carousel-arrow.next");
+        if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
+        if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
+        dots.forEach(function (d) {
+          d.addEventListener("click", function () {
+            showSlide(parseInt(d.getAttribute("data-idx"), 10));
+          });
+        });
+
+        // Touch swipe (attached once).
+        var touchStartX = null;
+        carousel.addEventListener("touchstart", function (e) {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        carousel.addEventListener("touchend", function (e) {
+          if (touchStartX === null) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) step(dx > 0 ? -1 : 1);
+          touchStartX = null;
+        });
+
+        selectVariant(VARIANTS[0]); // default: Black
       })();
     </script>
 
