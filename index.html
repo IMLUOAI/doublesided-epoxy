@@ -656,6 +656,9 @@
         position: relative;
         cursor: pointer;
         transition: transform 0.3s ease;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
       }
       .gallery-item:hover {
         transform: scale(1.01);
@@ -682,85 +685,24 @@
         transform: translateY(0);
       }
 
-      /* Different epoxy "looks" via CSS gradients */
+      /* Kit colour samples */
       .g1 {
-        background: radial-gradient(
-            ellipse at 30% 30%,
-            rgba(255, 255, 255, 0.5),
-            transparent 50%
-          ),
-          radial-gradient(
-            ellipse at 70% 70%,
-            rgba(223, 255, 90, 0.6),
-            transparent 55%
-          ),
-          linear-gradient(135deg, #2a3a4a, #1f1f1f);
+        background-image: url("gallery/white.jpg");
       }
       .g2 {
-        background: radial-gradient(
-            ellipse at 50% 30%,
-            rgba(255, 255, 255, 0.5),
-            transparent 55%
-          ),
-          radial-gradient(
-            ellipse at 30% 80%,
-            rgba(255, 176, 46, 0.6),
-            transparent 55%
-          ),
-          linear-gradient(135deg, #5a4a3a, #2a1a0a);
+        background-image: url("gallery/black.jpg");
       }
       .g3 {
-        background: radial-gradient(
-            ellipse at 60% 40%,
-            rgba(255, 255, 255, 0.4),
-            transparent 60%
-          ),
-          conic-gradient(
-            from 90deg at 50% 50%,
-            #d0d4d8,
-            #8a949e 30%,
-            #d0d4d8 60%,
-            #6a747e 90%
-          );
+        background-image: url("gallery/sea-gray.jpg");
       }
       .g4 {
-        background: radial-gradient(
-            ellipse at 20% 30%,
-            rgba(255, 255, 255, 0.4),
-            transparent 55%
-          ),
-          radial-gradient(
-            ellipse at 70% 70%,
-            rgba(255, 80, 80, 0.5),
-            transparent 55%
-          ),
-          linear-gradient(135deg, #4a2a2a, #2a0a0a);
+        background-image: url("gallery/gray.jpg");
       }
       .g5 {
-        background: radial-gradient(
-            ellipse at 50% 50%,
-            rgba(255, 255, 255, 0.5),
-            transparent 60%
-          ),
-          radial-gradient(
-            ellipse at 25% 25%,
-            rgba(120, 180, 120, 0.5),
-            transparent 55%
-          ),
-          linear-gradient(135deg, #2a4a3a, #0a2a1a);
+        background-image: url("gallery/yellow.jpg");
       }
       .g6 {
-        background: radial-gradient(
-            ellipse at 40% 60%,
-            rgba(255, 255, 255, 0.5),
-            transparent 55%
-          ),
-          radial-gradient(
-            ellipse at 75% 30%,
-            rgba(180, 140, 220, 0.5),
-            transparent 55%
-          ),
-          linear-gradient(135deg, #3a2a4a, #1a0a2a);
+        background-image: url("gallery/smoke-grey.jpg");
       }
 
       @media (max-width: 820px) {
@@ -2532,31 +2474,31 @@
     <section class="gallery" id="gallery">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Portfolio</span>
-          <h2>Our Recent Work</h2>
+          <span class="eyebrow">Colour Samples</span>
+          <h2>Finishes in Our Kit Colours</h2>
           <p>
-            A small sample of finishes we've installed — from sleek modern
-            garages to designer commercial spaces.
+            A look at the six colours our Floor Paint Kit comes in — pick
+            the finish that fits your space.
           </p>
         </div>
         <div class="gallery-grid">
-          <div class="gallery-item g1 tall">
-            <div class="label">Charcoal Metallic — Residential Garage</div>
+          <div class="gallery-item g1 tall" role="img" aria-label="White high-gloss epoxy floor finish sample">
+            <div class="label">White — High-Gloss Finish</div>
           </div>
-          <div class="gallery-item g2">
-            <div class="label">Mocha Flake — Workshop</div>
+          <div class="gallery-item g2" role="img" aria-label="Black high-gloss epoxy floor finish sample">
+            <div class="label">Black — High-Gloss Finish</div>
           </div>
-          <div class="gallery-item g3">
-            <div class="label">Silver Pearl — Showroom</div>
+          <div class="gallery-item g3" role="img" aria-label="Sea Gray satin epoxy floor finish sample">
+            <div class="label">Sea Gray — Satin Finish</div>
           </div>
-          <div class="gallery-item g4">
-            <div class="label">Crimson Marble — Retail Space</div>
+          <div class="gallery-item g4" role="img" aria-label="Gray metallic epoxy floor finish sample">
+            <div class="label">Gray — Metallic Finish</div>
           </div>
-          <div class="gallery-item g5 tall">
-            <div class="label">Forest Green Quartz — Restaurant</div>
+          <div class="gallery-item g5 tall" role="img" aria-label="Yellow high-gloss epoxy floor finish sample">
+            <div class="label">Yellow — High-Gloss Finish</div>
           </div>
-          <div class="gallery-item g6">
-            <div class="label">Violet Metallic — Custom Basement</div>
+          <div class="gallery-item g6" role="img" aria-label="Smoke Grey gloss epoxy floor finish sample">
+            <div class="label">Smoke Grey — Gloss Finish</div>
           </div>
         </div>
       </div>
