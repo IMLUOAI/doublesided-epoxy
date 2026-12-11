@@ -5,14 +5,12 @@
 // Cart is stored in localStorage as a flat array of line items:
 //   [{ sku, name, price, unit, image, qty, price_id, colour }, ...]
 // "price" is stored as a string of the numeric dollar amount (e.g. "216.99").
-// "price_id" is the Stripe price ID, present only for the 5-gallon
-// Floor Paint Kit colours (the only products buyable through Stripe so far).
-// "colour" is the kit colour, e.g. "White".
+// "price_id" is the Stripe price ID — every product on the site has one.
+// "colour" is the 5-gallon kit colour, e.g. "White" (kits only).
 //
-// CHECKOUT WORKER — fill this in once the Worker is created (see
-// checkout-worker.js for the deploy steps). Until then, checkout falls back
-// to the email order flow in checkout.html.
-//   Example: "https://dsep-checkout.<your-subdomain>.workers.dev/create-checkout-session"
+// CHECKOUT WORKER — the deployed Cloudflare Worker that creates the Stripe
+// Checkout Session (see checkout-worker.js). If it is unreachable, checkout
+// falls back to the email order flow in checkout.html.
 var CHECKOUT_WORKER_URL = "https://checkout-workerjs.imluoai.workers.dev/create-checkout-session";
 
 (function (window) {
@@ -86,16 +84,25 @@ var CHECKOUT_WORKER_URL = "https://checkout-workerjs.imluoai.workers.dev/create-
     }, 0);
   }
 
-  // Number of Floor Paint Kit units in the cart (the only Stripe-buyable items).
+  // SKUs of the 5-gallon Floor Paint Kit colours — the only products the
+  // multi-kit discount applies to. (Every product has a price_id now, so
+  // kit detection is by SKU, not by price_id.)
+  var KIT_SKUS = ["D1DPB30", "D1CKQ-35", "D1CKQ-24", "D1CKQ-32", "D1DPB-V07", "D1CKQ-14"];
+
+  function isKit(item) {
+    return KIT_SKUS.indexOf(item.sku) !== -1;
+  }
+
+  // Number of 5-gallon Floor Paint Kit units in the cart.
   function kitCount() {
     return getCart().reduce(function (sum, c) {
-      return sum + (c.price_id ? c.qty : 0);
+      return sum + (isKit(c) ? c.qty : 0);
     }, 0);
   }
 
-  // Discounted cart total for Floor Paint Kits: first kit $216.99, every
-  // additional kit $199.63 (8% off). Non-kit items are charged at list price
-  // and are NOT included here — checkout() refuses a mixed cart.
+  // Discounted total for the kits alone: first kit $216.99, every
+  // additional kit $199.63 (8% off). Other products stay full price and
+  // are not included here.
   function kitDiscountedTotal() {
     var kits = kitCount();
     if (!kits) return 0;
@@ -156,6 +163,7 @@ var CHECKOUT_WORKER_URL = "https://checkout-workerjs.imluoai.workers.dev/create-
     clearCart: clearCart,
     cartCount: cartCount,
     cartTotal: cartTotal,
+    isKit: isKit,
     kitCount: kitCount,
     kitDiscountedTotal: kitDiscountedTotal,
     checkout: checkout,

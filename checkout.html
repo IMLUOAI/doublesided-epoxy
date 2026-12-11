@@ -187,8 +187,8 @@
   // ============================================================
   //  Stripe Checkout — see cart.js (DSEPCart.checkout).
   //  The Worker URL lives in the CHECKOUT_WORKER_URL constant at the top
-  //  of cart.js. Until it is filled in with the real Worker URL, the Pay
-  //  button falls back to the email order flow below.
+  //  of cart.js. If checkout can't run, the Pay button falls back to the
+  //  email order flow below.
   // ============================================================
 
   function renderCart() {
@@ -215,8 +215,9 @@
         ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" onerror="this.outerHTML=\'<div class=&quot;no-photo&quot;></div>\'">'
         : '<div class="no-photo"></div>';
 
-      // Floor Paint Kit: first kit $216.99, each extra kit $199.63 (8% off).
-      var lineTotal = item.price_id
+      // 5-gallon Floor Paint Kit: first kit $216.99, each extra kit
+      // $199.63 (8% off). Everything else is full price.
+      var lineTotal = window.DSEPCart.isKit(item)
         ? 216.99 + (item.qty - 1) * 199.63
         : (parseFloat(item.price) || 0) * item.qty;
 
@@ -303,9 +304,10 @@
   }
 
   // Per-line price text. Kit rows show the first kit at $216.99 and each
-  // extra kit struck through at $216.99 -> $199.63.
+  // extra kit struck through at $216.99 -> $199.63. Other products show
+  // their normal unit price.
   function unitLine(item) {
-    if (!item.price_id) {
+    if (!window.DSEPCart.isKit(item)) {
       return "$" + esc(item.price) + " each" + (item.unit ? " &middot; " + esc(item.unit) : "");
     }
     if (item.qty > 1) {
@@ -325,8 +327,9 @@
     var cart = window.DSEPCart.getCart();
     if (!cart.length) return;
 
-    // Only Floor Paint Kits can be paid online so far. A mixed cart goes
-    // through the email order flow instead.
+    // Every product has a Stripe price ID, so any cart checks out online.
+    // The email order flow remains only as a fallback for stale cart items
+    // saved before a product had a price ID.
     if (cart.some(function (c) { return !c.price_id; })) {
       showEmailFallback(cart);
       return;
