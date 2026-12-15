@@ -206,7 +206,7 @@ var INVENTORY_URL = "https://checkout-workerjs.imluoai.workers.dev/inventory";
         badge.textContent = "Only " + count + " left";
         badge.classList.add("stock-low");
       } else {
-        badge.textContent = "In stock";
+        badge.textContent = "In stock: " + count;
         badge.classList.add("stock-in");
       }
     }
