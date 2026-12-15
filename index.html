@@ -1669,6 +1669,21 @@
           linear-gradient(135deg, #a81212, #4a0505);
       }
 
+
+      /* ---------- Dynamic inventory badges ---------- */
+      .stock-badge {
+        display: inline-block; margin-left: 10px; vertical-align: middle;
+        font-size: 0.85rem; font-weight: 600;
+      }
+      .stock-badge.stock-in { color: #1e7d32; }
+      .stock-badge.stock-low { color: #b26a00; }
+      .stock-badge.stock-out { color: #b3261e; }
+      .add-to-cart-btn.sold-out { opacity: 0.55; cursor: not-allowed; }
+      .checkout-success-banner {
+        background: #e6f4ea; color: #14532d; border-bottom: 1px solid #a3d9b1;
+        padding: 14px 20px; text-align: center; font-weight: 600;
+      }
+
       /* ---------- Floor Paint Kit colour picker ---------- */
       #kitSwatch { position: relative; }
       .kit-colour-picker { margin: 14px 0 4px; }

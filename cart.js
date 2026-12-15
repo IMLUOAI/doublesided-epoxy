@@ -13,6 +13,9 @@
 // falls back to the email order flow in checkout.html.
 var CHECKOUT_WORKER_URL = "https://checkout-workerjs.imluoai.workers.dev/create-checkout-session";
 
+// Live stock counts from the same Worker (dynamic inventory).
+var INVENTORY_URL = "https://checkout-workerjs.imluoai.workers.dev/inventory";
+
 (function (window) {
   var CART_KEY = "dsep_cart_v1";
 
@@ -143,17 +146,122 @@ var CHECKOUT_WORKER_URL = "https://checkout-workerjs.imluoai.workers.dev/create-
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ items: items })
     })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
+      .then(function (r) {
+        return r.json().then(function (data) {
+          return { status: r.status, data: data };
+        });
+      })
+      .then(function (result) {
+        var data = result.data;
         if (data && data.url) {
           window.location = data.url;
           return data.url;
         }
-        throw new Error((data && data.error) || "No checkout URL returned");
+        var err = new Error((data && data.error) || "No checkout URL returned");
+        if (result.status === 409 || (data && data.code === "insufficient_stock")) {
+          err.code = "insufficient_stock";
+          err.items = (data && data.items) || [];
+        }
+        throw err;
       });
   }
 
-  document.addEventListener("DOMContentLoaded", updateCartBadge);
+
+  // ---------- Dynamic inventory badges ----------
+  // Fetch live counts and label each Add to Cart button: "In stock",
+  // "Only X left" (1-10), or "Sold out" (button disabled). Colour pickers
+  // change the button's data-sku, so a MutationObserver refreshes the
+  // badge whenever the SKU changes. Fail open: if the fetch fails, buttons
+  // stay enabled with no badge — never block a sale on a network hiccup.
+  var stockCounts = null;
+
+  function stockBadgeFor(btn) {
+    var badge = btn.parentNode.querySelector(".stock-badge");
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.className = "stock-badge";
+      btn.parentNode.insertBefore(badge, btn.nextSibling);
+    }
+    return badge;
+  }
+
+  function applyStockToButton(btn) {
+    if (!stockCounts) return;
+    var sku = btn.getAttribute("data-sku");
+    if (!sku || !(sku in stockCounts)) return;
+    var count = stockCounts[sku];
+    var badge = stockBadgeFor(btn);
+    badge.className = "stock-badge";
+    if (count <= 0) {
+      badge.textContent = "Sold out";
+      badge.classList.add("stock-out");
+      btn.disabled = true;
+      btn.textContent = "Sold Out";
+      btn.classList.add("sold-out");
+    } else {
+      btn.disabled = false;
+      btn.classList.remove("sold-out");
+      if (btn.textContent === "Sold Out") btn.textContent = "Add to Cart";
+      if (count <= 10) {
+        badge.textContent = "Only " + count + " left";
+        badge.classList.add("stock-low");
+      } else {
+        badge.textContent = "In stock";
+        badge.classList.add("stock-in");
+      }
+    }
+  }
+
+  function initInventoryBadges() {
+    var buttons = document.querySelectorAll(".add-to-cart-btn[data-sku]");
+    if (!buttons.length || typeof fetch !== "function") return;
+    fetch(INVENTORY_URL, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (counts) {
+        if (!counts || typeof counts !== "object") return;
+        stockCounts = counts;
+        buttons.forEach(function (btn) {
+          applyStockToButton(btn);
+          new MutationObserver(function () { applyStockToButton(btn); })
+            .observe(btn, { attributes: true, attributeFilter: ["data-sku"] });
+        });
+      })
+      .catch(function () { /* fail open: no badges, buttons stay enabled */ });
+  }
+
+  // ---------- Checkout success ----------
+  // Stripe returns buyers to /?checkout=success after payment: clear the
+  // cart, thank them, and tidy the URL so a refresh doesn't repeat it.
+  function handleCheckoutSuccess() {
+    var params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (e) {
+      return;
+    }
+    if (params.get("checkout") !== "success") return;
+    clearCart();
+    var banner = document.createElement("div");
+    banner.className = "checkout-success-banner";
+    banner.setAttribute("role", "status");
+    banner.textContent =
+      "Thank you! Your order is confirmed and payment received. " +
+      "We'll pack it up and email you when it ships.";
+    document.body.insertBefore(banner, document.body.firstChild);
+    try {
+      params.delete("checkout");
+      var qs = params.toString();
+      window.history.replaceState(
+        null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash
+      );
+    } catch (e) { /* URL tidy-up is cosmetic only */ }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    updateCartBadge();
+    handleCheckoutSuccess();
+    initInventoryBadges();
+  });
 
   window.DSEPCart = {
     getCart: getCart,
