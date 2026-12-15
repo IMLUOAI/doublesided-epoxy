@@ -90,7 +90,7 @@ var INVENTORY_URL = "https://checkout-workerjs.imluoai.workers.dev/inventory";
   // SKUs of the 5-gallon Floor Paint Kit colours — the only products the
   // multi-kit discount applies to. (Every product has a price_id now, so
   // kit detection is by SKU, not by price_id.)
-  var KIT_SKUS = ["D1DPB30", "D1CKQ-35", "D1CKQ-24", "D1CKQ-32", "D1DPB-V07", "DSEP-CMB-04"];
+  var KIT_SKUS = ["D1DPB30", "D1CKQ-35", "D1CKQ-24", "D1CKQ-32", "D1DPB-V07", "D1DPB-V03", "D1DPB-V04", "D1DPB-V05", "D1DPB-V06"];
 
   function isKit(item) {
     return KIT_SKUS.indexOf(item.sku) !== -1;

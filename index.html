@@ -1897,7 +1897,17 @@
       .footer-contact .dot {
         color: #555;
       }
-    </style>
+    
+      .catalogue-filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:0 auto 2rem;max-width:1000px}
+      .cat-filter-btn{padding:.5rem 1rem;border:1px solid #c9ced1;border-radius:999px;background:#fff;cursor:pointer;font:inherit;font-size:.9rem}
+      .cat-filter-btn.selected{background:#1c1c1e;color:#fff;border-color:#1c1c1e}
+      .colour-picker{margin:.75rem 0}
+      .colour-label{font-size:.9rem;margin-bottom:.4rem}
+      .colour-btns{display:flex;flex-wrap:wrap;gap:.45rem}
+      .cat-colour-btn{width:30px;height:30px;border-radius:50%;border:2px solid #c9ced1;cursor:pointer;padding:0}
+      .cat-colour-btn.selected{border-color:#1c1c1e;box-shadow:0 0 0 2px #fff,0 0 0 4px #1c1c1e}
+      .product-card[hidden]{display:none}
+</style>
   </head>
   <body>
     <!-- ========== NAV ========== -->
@@ -2278,208 +2288,172 @@
             product line and sold under Double-Sided Epoxy.
           </p>
         </div>
+        <div class="catalogue-filters" role="group" aria-label="Filter products by category"><button type="button" class="cat-filter-btn selected" data-filter="All">All Products</button><button type="button" class="cat-filter-btn" data-filter="Floor Paint Kits">Floor Paint Kits</button><button type="button" class="cat-filter-btn" data-filter="Self-Levelling Colour-Sand">Self-Levelling Colour-Sand</button><button type="button" class="cat-filter-btn" data-filter="1-Gallon Floor Paint">1-Gallon Floor Paint</button><button type="button" class="cat-filter-btn" data-filter="Ceramic Tile &amp; Tub Kits">Ceramic Tile &amp; Tub Kits</button><button type="button" class="cat-filter-btn" data-filter="Spray Paint">Spray Paint</button><button type="button" class="cat-filter-btn" data-filter="Marine Paint &amp; Primer">Marine Paint &amp; Primer</button><button type="button" class="cat-filter-btn" data-filter="Anti-Rust &amp; Waterproof">Anti-Rust &amp; Waterproof</button></div>
         <div class="products-grid">
-          <div class="product-card" id="sprayCard" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-white" id="spraySwatch">
-              <div class="carousel" id="sprayCarousel" data-managed="true" data-sku="DSEP-CHM-01"><img class="carousel-slide active" itemprop="image" src="products/dsep-chm-01-2.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-3.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-4.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-5.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-6.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-7.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-bst-01-8-7.jpg" alt="Tub &amp; Tile Spray Paint (Black, 2-Pack), photo 7" loading="lazy" data-idx="6" style="display:none"><img class="carousel-slide" src="products/dsep-bst-01-8-8.jpg" alt="Tub &amp; Tile Spray Paint (Black, 2-Pack), photo 8" loading="lazy" data-idx="7" style="display:none"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7" style="display:none"></button><button type="button" class="dot" data-idx="7" aria-label="Photo 8" style="display:none"></button></div></div>
-              <span class="product-finish-tag" id="sprayFinishTag">Aerosol Spray</span>
-            </div>
+          <div class="product-card" data-card="kit" data-category="Floor Paint Kits" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="D1DPB30"><img class="carousel-slide active" itemprop="image" src="products/d1dpb30-1.jpg" alt="Professional Floor Paint Kit (White), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" itemprop="image" src="products/d1dpb30-2.jpg" alt="Professional Floor Paint Kit (White), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" itemprop="image" src="products/d1dpb30-3.jpg" alt="Professional Floor Paint Kit (White), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" itemprop="image" src="products/d1dpb30-4.jpg" alt="Professional Floor Paint Kit (White), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" itemprop="image" src="products/d1dpb30-5.jpg" alt="Professional Floor Paint Kit (White), photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" itemprop="image" src="products/d1dpb30-6.jpg" alt="Professional Floor Paint Kit (White), photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
+              <span class="product-finish-tag">Satin</span></div>
             <div class="product-body">
-              <div class="product-name" id="sprayName" itemprop="name">Tub &amp; Tile Spray Paint (White)</div>
-              <div class="product-sku">SKU: <span itemprop="sku" id="spraySku">DSEP-CHM-01</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" id="sprayPrice" content="15.89">15.89</span></span>
-                <span class="unit" id="sprayUnit">/ 450ml can</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" id="sprayDesc" itemprop="description">Aerosol refinishing spray for porcelain, fiberglass, and ceramic tubs, tile, and sinks — dries to a hard, semi-gloss finish built for high-humidity bathrooms.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-              </div>
-              <div class="product-specs" id="spraySpecs"><div class="spec"><span>Size</span><strong>450ml can</strong></div><div class="spec"><span>Coverage</span><strong>~12–17 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Semi-Gloss</strong></div></div>
-              <div class="spray-colour-picker" id="sprayColourPicker">
-                <div class="spray-colour-label">Colour: <strong id="sprayColourName">White</strong></div>
-                <div class="spray-colours" role="radiogroup" aria-label="Choose a colour">
-                  <button type="button" class="spray-colour-btn sw-white selected" role="radio" aria-checked="true" aria-label="White" title="White" data-colour="White" data-sku="DSEP-CHM-01" data-price-id="price_1UlOPe7v9C0npdRuk3xmGQPu"></button>
-                  <button type="button" class="spray-colour-btn sw-black" role="radio" aria-checked="false" aria-label="Black (2-Pack)" title="Black (2-Pack)" data-colour="Black" data-sku="DSEP-BST-01-8" data-price-id="price_1UlOPt7v9C0npdRuV1KzcTwW"></button>
-                </div>
-              </div>
-              <div class="product-buy" id="sprayBuy" data-sku="DSEP-CHM-01">
-                <button type="button" class="btn btn-primary add-to-cart-btn" id="sprayAddBtn" data-sku="DSEP-CHM-01" data-name="Tub &amp; Tile Spray Paint (White)" data-price="15.89" data-unit="/ 450ml can" data-price-id="price_1UlOPe7v9C0npdRuk3xmGQPu" data-colour="White">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card" id="acrylicCard" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-silver" id="acrylicSwatch">
-              <div class="carousel" id="acrylicCarousel" data-managed="true" data-sku="DSEP-ACF-02"><img class="carousel-slide active" itemprop="image" src="products/dsep-acf-02-1.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-acf-02-3.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-acf-02-4.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-acf-02-5.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-acf-02-6.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/dsep-acf-02-7.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-acf-02-8.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 7" loading="lazy" data-idx="6"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button></div></div>
-              <span class="product-finish-tag" id="acrylicFinishTag">Satin</span>
-            </div>
+              <div class="product-name" itemprop="name">Professional Floor Paint Kit (White)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">D1DPB30</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="216.99">216.99</span></span> <span class="unit">/ 5 Gallon</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">Single-component acrylic concrete coating for garages and basements. Covers 800–1000 sq ft, scratch resistant, low VOC, ready to use indoors or out. Walk on after 3 days, park after 7 days.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">White</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#f5f5f2" role="radio" aria-checked="true" aria-label="White" title="White" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black" title="Black" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#8fa3a8" role="radio" aria-checked="false" aria-label="Sea Gray" title="Sea Gray" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#5a5f63" role="radio" aria-checked="false" aria-label="Gray" title="Gray" data-idx="3"></button><button type="button" class="cat-colour-btn" style="background:#f2c230" role="radio" aria-checked="false" aria-label="Yellow" title="Yellow" data-idx="4"></button><button type="button" class="cat-colour-btn" style="background:#7d8489" role="radio" aria-checked="false" aria-label="Smoke Grey" title="Smoke Grey" data-idx="5"></button><button type="button" class="cat-colour-btn" style="background:#3d7ea6" role="radio" aria-checked="false" aria-label="Lake Blue" title="Lake Blue" data-idx="6"></button><button type="button" class="cat-colour-btn" style="background:#b3312a" role="radio" aria-checked="false" aria-label="Red" title="Red" data-idx="7"></button><button type="button" class="cat-colour-btn" style="background:#3e7d4e" role="radio" aria-checked="false" aria-label="Green" title="Green" data-idx="8"></button></div></div>
+              <div class="product-buy" data-sku="D1DPB30"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1DPB30" data-name="Professional Floor Paint Kit (White)" data-price="216.99" data-unit="/ 5 Gallon" data-price-id="price_1UlMgA7v9C0npdRu88Pqi1MO" data-colour="White">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="acrylic" data-category="Floor Paint Kits" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="D1CKQ-13"><img class="carousel-slide active" itemprop="image" src="products/dsep-acf-02-1.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" itemprop="image" src="products/dsep-acf-02-3.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" itemprop="image" src="products/dsep-acf-02-4.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" itemprop="image" src="products/dsep-acf-02-5.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" itemprop="image" src="products/dsep-acf-02-6.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" itemprop="image" src="products/dsep-acf-02-7.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" itemprop="image" src="products/dsep-acf-02-8.jpg" alt="Concrete Floor Paint — Acrylic (Smoky Gray), photo 7" loading="lazy" data-idx="6"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button></div></div>
+              <span class="product-finish-tag">Satin</span></div>
             <div class="product-body">
-              <div class="product-name" id="acrylicName" itemprop="name">Concrete Floor Paint — Acrylic (Smoky Gray)</div>
-              <div class="product-sku">SKU: <span itemprop="sku" id="acrylicSku">DSEP-ACF-02</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" id="acrylicPrice" content="186.99">186.99</span></span>
-                <span class="unit" id="acrylicUnit">/ 5-gallon pail</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" id="acrylicDesc" itemprop="description">Single-component, no-mix acrylic concrete coating in silver gray — a water- and slip-resistant satin finish for garages, basements, and pool decks, indoors or out.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-              </div>
-              <div class="product-specs" id="acrylicSpecs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1,000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
-              <div class="acrylic-colour-picker" id="acrylicColourPicker">
-                <div class="acrylic-colour-label">Colour: <strong id="acrylicColourName">Smoky Gray</strong></div>
-                <div class="acrylic-colours" role="radiogroup" aria-label="Choose a colour">
-                  <button type="button" class="acrylic-colour-btn sw-silver selected" role="radio" aria-checked="true" aria-label="Smoky Gray" title="Smoky Gray" data-colour="Smoky Gray" data-sku="DSEP-ACF-02" data-price-id="price_1UlOPm7v9C0npdRuQMA24ddR"></button>
-                  <button type="button" class="acrylic-colour-btn sw-lake" role="radio" aria-checked="false" aria-label="Lake Blue" title="Lake Blue" data-colour="Lake Blue" data-sku="DSEP-SPS-03" data-price-id="price_1UlOPn7v9C0npdRuBfpmpSRc"></button>
-                </div>
-              </div>
-              <div class="product-buy" id="acrylicBuy" data-sku="DSEP-ACF-02">
-                <button type="button" class="btn btn-primary add-to-cart-btn" id="acrylicAddBtn" data-sku="DSEP-ACF-02" data-name="Concrete Floor Paint — Acrylic (Smoky Gray)" data-price="186.99" data-unit="/ 5-gallon pail" data-price-id="price_1UlOPm7v9C0npdRuQMA24ddR" data-colour="Smoky Gray">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card" id="ceramicCard" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-black" id="ceramicSwatch">
-              <div class="carousel" id="ceramicCarousel" data-managed="true" data-sku="DSEP-FGQ-05"><img class="carousel-slide active" itemprop="image" src="products/dsep-fgq-05-1.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Black), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" itemprop="image" src="products/dsep-fgq-05-2.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Black), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" itemprop="image" src="products/dsep-fgq-05-3.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Black), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" itemprop="image" src="products/dsep-fgq-05-4.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Black), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-gct-01-7-5.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Grey), photo 5" loading="lazy" data-idx="4" style="display:none"><img class="carousel-slide" src="products/dsep-gct-01-7-6.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit (Grey), photo 6" loading="lazy" data-idx="5" style="display:none"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5" style="display:none"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6" style="display:none"></button></div></div>
-              <span class="product-finish-tag" id="ceramicFinishTag">Refinishing Kit</span>
-            </div>
+              <div class="product-name" itemprop="name">Concrete Floor Paint — Acrylic (Smoky Gray)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">D1CKQ-13</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="186.99">186.99</span></span> <span class="unit">/ 5 Gallon</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">Single-component, no-mix acrylic concrete coating — a water- and slip-resistant satin finish for garages, basements and pool decks, indoors or out.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Formula</span><strong>Single-component</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">Smoky Gray</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#6e757a" role="radio" aria-checked="true" aria-label="Smoky Gray" title="Smoky Gray" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#3d7ea6" role="radio" aria-checked="false" aria-label="Lake Blue" title="Lake Blue" data-idx="1"></button></div></div>
+              <div class="product-buy" data-sku="D1CKQ-13"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1CKQ-13" data-name="Concrete Floor Paint — Acrylic (Smoky Gray)" data-price="186.99" data-unit="/ 5 Gallon" data-price-id="price_1UlOPm7v9C0npdRuQMA24ddR" data-colour="Smoky Gray">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="kit4" data-category="Floor Paint Kits" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="D1CKQ-G01"><img class="carousel-slide active" itemprop="image" src="products/dsep-new-09-1.jpg" alt="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" itemprop="image" src="products/dsep-new-09-2.jpg" alt="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" itemprop="image" src="products/dsep-new-09-3.jpg" alt="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" itemprop="image" src="products/dsep-new-09-4.jpg" alt="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" itemprop="image" src="products/dsep-new-09-5.jpg" alt="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black), photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" itemprop="image" src="products/dsep-new-09-6.jpg" alt="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black), photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" itemprop="image" src="products/dsep-new-09-7.jpg" alt="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black), photo 7" loading="lazy" data-idx="6"><img class="carousel-slide" itemprop="image" src="products/dsep-new-09-8.jpg" alt="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black), photo 8" loading="lazy" data-idx="7"><img class="carousel-slide" itemprop="image" src="products/dsep-new-09-9.jpg" alt="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black), photo 9" loading="lazy" data-idx="8"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button><button type="button" class="dot" data-idx="7" aria-label="Photo 8"></button><button type="button" class="dot" data-idx="8" aria-label="Photo 9"></button></div></div>
+              <span class="product-finish-tag">High Gloss</span></div>
             <div class="product-body">
-              <div class="product-name" id="ceramicName" itemprop="name">Ceramic Tile &amp; Tub Refinishing Kit (Black)</div>
-              <div class="product-sku">SKU: <span itemprop="sku" id="ceramicSku">DSEP-FGQ-05</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" id="ceramicPrice" content="31.80">31.80</span></span>
-                <span class="unit" id="ceramicUnit">/ kit</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" id="ceramicDesc" itemprop="description">A brush-on black refinishing kit for ceramic tile, tubs, sinks, and countertops — includes curing agent, with a second coat applied 24 hours after the first.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-              </div>
-              <div class="product-specs" id="ceramicSpecs"><div class="spec"><span>Includes</span><strong>Paint + curing agent</strong></div><div class="spec"><span>Coverage</span><strong>~50–60 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>7+ days</strong></div><div class="spec"><span>Finish</span><strong>Gloss</strong></div></div>
-              <div class="ceramic-colour-picker" id="ceramicColourPicker">
-                <div class="ceramic-colour-label">Colour: <strong id="ceramicColourName">Black</strong></div>
-                <div class="ceramic-colours" role="radiogroup" aria-label="Choose a colour">
-                  <button type="button" class="ceramic-colour-btn sw-black selected" role="radio" aria-checked="true" aria-label="Black" title="Black" data-colour="Black" data-sku="DSEP-FGQ-05" data-price-id="price_1UlOPq7v9C0npdRuml3Ejl45" data-colour="Black"></button>
-                  <button type="button" class="ceramic-colour-btn sw-silver" role="radio" aria-checked="false" aria-label="Grey" title="Grey" data-colour="Grey" data-sku="DSEP-GCT-01-7" data-price-id="price_1UlOPs7v9C0npdRuVPN7YKfX"></button>
-                </div>
-              </div>
-              <div class="product-buy" id="ceramicBuy" data-sku="DSEP-FGQ-05">
-                <button type="button" class="btn btn-primary add-to-cart-btn" id="ceramicAddBtn" data-sku="DSEP-FGQ-05" data-name="Ceramic Tile &amp; Tub Refinishing Kit (Black)" data-price="31.80" data-unit="/ kit" data-price-id="price_1UlOPq7v9C0npdRuml3Ejl45">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-red">
-              <div class="carousel" data-sku="DSEP-VLM-06"><img class="carousel-slide active" itemprop="image" src="products/dsep-vlm-06-1.jpg" alt="Marine Wood &amp; Fiberglass Primer, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-vlm-06-2.jpg" alt="Marine Wood &amp; Fiberglass Primer, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-vlm-06-3.jpg" alt="Marine Wood &amp; Fiberglass Primer, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-vlm-06-4.jpg" alt="Marine Wood &amp; Fiberglass Primer, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-vlm-06-5.jpg" alt="Marine Wood &amp; Fiberglass Primer, photo 5" loading="lazy" data-idx="4"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button></div></div>
-              <span class="product-finish-tag">Primer</span>
-            </div>
+              <div class="product-name" itemprop="name">Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">D1CKQ-G01</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="199.99">199.99</span></span> <span class="unit">/ 4 Gallon</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">100% solids two-component epoxy, self-levelling and roller coating in one. 6H hardness, long-lasting wear resistance, compatible with decorative colour flakes. Mix A:B at 4:1 and use within 15–20 minutes.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>4 Gallon / 15kg</strong></div><div class="spec"><span>Coverage</span><strong>up to 800 sq ft</strong></div><div class="spec"><span>Hardness</span><strong>6H</strong></div><div class="spec"><span>Finish</span><strong>High Gloss</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">Black</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#1c1c1e" role="radio" aria-checked="true" aria-label="Black" title="Black" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#7a7f84" role="radio" aria-checked="false" aria-label="Medium Gray" title="Medium Gray" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#c9ced1" role="radio" aria-checked="false" aria-label="Silver Gray" title="Silver Gray" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#3c4043" role="radio" aria-checked="false" aria-label="Dark Grey" title="Dark Grey" data-idx="3"></button><button type="button" class="cat-colour-btn" style="background:#1f7a9e" role="radio" aria-checked="false" aria-label="Cyan Blue" title="Cyan Blue" data-idx="4"></button><button type="button" class="cat-colour-btn" style="background:#b3312a" role="radio" aria-checked="false" aria-label="Red" title="Red" data-idx="5"></button><button type="button" class="cat-colour-btn" style="background:#f3efe4" role="radio" aria-checked="false" aria-label="Milk White" title="Milk White" data-idx="6"></button><button type="button" class="cat-colour-btn" style="background:#f5f5f2" role="radio" aria-checked="false" aria-label="White" title="White" data-idx="7"></button></div></div>
+              <div class="product-buy" data-sku="D1CKQ-G01"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1CKQ-G01" data-name="Two-Component Epoxy Floor Paint Kit — 4 Gallon (Black)" data-price="199.99" data-unit="/ 4 Gallon" data-price-id="price_1UmohD7v9C0npdRubtsf0KtB" data-colour="Black">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="sands" data-category="Self-Levelling Colour-Sand" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="D1CSQ-C01"><img class="carousel-slide active" itemprop="image" src="products/d1csq-c01-1.jpg" alt="Colour-Sand Self-Levelling Epoxy (Dark Gray), photo 1" loading="lazy" data-idx="0"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button></div></div>
+              <span class="product-finish-tag">Self-Levelling</span></div>
             <div class="product-body">
-              <div class="product-name" itemprop="name">Marine Wood &amp; Fiberglass Primer</div>
-              <div class="product-sku">SKU: <span itemprop="sku">DSEP-VLM-06</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="28.99">28.99</span></span>
-                <span class="unit">/ 32 fl oz kit</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" itemprop="description">An oil-based marine primer for wood, fiberglass, and metal above the waterline — flexible, easy to brush, with strong UV resistance in harsh marine conditions.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-              </div>
-              <div class="product-specs"><div class="spec"><span>Size</span><strong>32 fl oz + 10 fl oz diluent</strong></div><div class="spec"><span>Coverage</span><strong>up to 100 sq ft</strong></div><div class="spec"><span>Dry Time</span><strong>1–2 hrs</strong></div><div class="spec"><span>Finish</span><strong>Primer</strong></div></div>
-              <div class="product-buy" data-sku="DSEP-VLM-06">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="DSEP-VLM-06" data-name="Marine Wood &amp; Fiberglass Primer" data-price="28.99" data-unit="/ 32 fl oz kit" data-price-id="price_1UlOPq7v9C0npdRubRMK0IqQ">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-        <div class="product-card" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-black">
-              <div class="carousel" data-sku="DSEP-NEW-09"><img class="carousel-slide active" itemprop="image" src="products/dsep-new-09-1.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/dsep-new-09-2.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/dsep-new-09-3.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/dsep-new-09-4.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/dsep-new-09-5.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/dsep-new-09-6.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-new-09-7.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 7" loading="lazy" data-idx="6"><img class="carousel-slide" src="products/dsep-new-09-8.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 8" loading="lazy" data-idx="7"><img class="carousel-slide" src="products/dsep-new-09-9.jpg" alt="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black, photo 9" loading="lazy" data-idx="8"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button><button type="button" class="dot" data-idx="7" aria-label="Photo 8"></button><button type="button" class="dot" data-idx="8" aria-label="Photo 9"></button></div></div>
-              <span class="product-finish-tag">High-Gloss</span>
-            </div>
+              <div class="product-name" itemprop="name">Colour-Sand Self-Levelling Epoxy (Dark Gray)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">D1CSQ-C01</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="259.99">259.99</span></span> <span class="unit">/ 14kg</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">Self-levelling colour-sand epoxy floor coating with a seamless, stone-textured finish. Pour, spread and roll for a hard, waterproof, easy-clean surface.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>14kg</strong></div><div class="spec"><span>Type</span><strong>Colour-sand epoxy</strong></div><div class="spec"><span>Application</span><strong>Pour &amp; roll</strong></div><div class="spec"><span>Finish</span><strong>Stone texture</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">Dark Gray</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#3c4043" role="radio" aria-checked="true" aria-label="Dark Gray" title="Dark Gray" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#8fa3a8" role="radio" aria-checked="false" aria-label="Sea Gray" title="Sea Gray" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#c4c8ca" role="radio" aria-checked="false" aria-label="Light Gray" title="Light Gray" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#f3efe4" role="radio" aria-checked="false" aria-label="Milk White" title="Milk White" data-idx="3"></button><button type="button" class="cat-colour-btn" style="background:#9fc6ae" role="radio" aria-checked="false" aria-label="Light Lake Green" title="Light Lake Green" data-idx="4"></button><button type="button" class="cat-colour-btn" style="background:#1f7a9e" role="radio" aria-checked="false" aria-label="Cyan Blue" title="Cyan Blue" data-idx="5"></button><button type="button" class="cat-colour-btn" style="background:#d7dee2" role="radio" aria-checked="false" aria-label="Ice Gray" title="Ice Gray" data-idx="6"></button><button type="button" class="cat-colour-btn" style="background:#7a7f84" role="radio" aria-checked="false" aria-label="Medium Gray" title="Medium Gray" data-idx="7"></button></div></div>
+              <div class="product-buy" data-sku="D1CSQ-C01"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1CSQ-C01" data-name="Colour-Sand Self-Levelling Epoxy (Dark Gray)" data-price="259.99" data-unit="/ 14kg" data-price-id="price_1UmwOC7v9C0npdRuqTSgda7W" data-colour="Dark Gray">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="gal1" data-category="1-Gallon Floor Paint" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="YOA-DD01"><img class="carousel-slide active" itemprop="image" src="products/yoa-dd01-1.jpg" alt="Epoxy Floor Paint — 1 Gallon (Smoke Grey), photo 1" loading="lazy" data-idx="0"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button></div></div>
+              <span class="product-finish-tag">Ready to Use</span></div>
             <div class="product-body">
-              <div class="product-name" itemprop="name">Two-Component Epoxy Floor Paint Kit - 4 Gallon Black</div>
-              <div class="product-sku">SKU: <span itemprop="sku">DSEP-NEW-09</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="256.99">256.99</span></span>
-                <span class="unit">512 Fluid Ounces</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" itemprop="description">MIXING RATIO &amp; KEY NOTES: 1. If you mix the full set of materials at one time, the blended coating of Component A and Component B must be consumed within 15‑20 minutes. The mixture will cure and turn unworkable once this time limit is exceeded. 2. If the full mixed batch cannot be used up within 15‑20 minutes, prepare smaller batches in the following ratio: Epoxy Floor Paint Component A : Epoxy Floor Hardener Component B = 4:1. We have been manufacturing this coating for 20 years. Product failure caused by manufacturing defects does not occur. Please thoroughly read the instruction manual and mix Component A and Component B strictly per the specified ratio. Premium Durable Formula: The heavy-duty two-part epoxy resin is tailored for indoor concrete surfaces, widely applicable in garages, workshops, basements and other indoor scenarios for long-lasting floor protection. Craft your custom floor design with ease: Broadcast decorative color flakes during application to build one-of-a-kind textured artistic flooring. Mix and match assorted colored stone chips to instantly boost your floor’s visual charm and achieve an upscale decorative finish.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-              </div>
-              <div class="product-specs"><div class="spec"><span>Paint Type</span><strong>epoxy</strong></div><div class="spec"><span>Color</span><strong>Black B</strong></div><div class="spec"><span>Size</span><strong>512 Fl Oz (Pack of 1)</strong></div><div class="spec"><span>Special Feature</span><strong>Low Odor, Low VOC</strong></div></div>
-              <div class="product-buy" data-sku="DSEP-NEW-09">
-                <button type="button" class="btn btn-primary add-to-cart-btn" data-sku="DSEP-NEW-09" data-name="Two-Component Epoxy Floor Paint Kit - 4 Gallon Black" data-price="256.99" data-unit="512 Fluid Ounces" data-price-id="price_1UlOPu7v9C0npdRu4jbS78YX">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="product-card" id="kitCard" itemscope="" itemtype="https://schema.org/Product">
-            <div class="product-swatch sw-white" id="kitSwatch">
-              <div class="carousel" id="kitCarousel" data-managed="true" data-sku="D1DPB30"><img class="carousel-slide active" itemprop="image" src="products/d1dpb30-1.jpg" alt="White Floor Paint Kit, photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" src="products/d1dpb30-2.jpg" alt="White Floor Paint Kit, photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" src="products/d1dpb30-3.jpg" alt="White Floor Paint Kit, photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" src="products/d1dpb30-4.jpg" alt="White Floor Paint Kit, photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" src="products/d1dpb30-5.jpg" alt="White Floor Paint Kit, photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" src="products/d1dpb30-6.jpg" alt="White Floor Paint Kit, photo 6" loading="lazy" data-idx="5"><img class="carousel-slide" src="products/dsep-cmb-04-8.jpg" alt="Smoke Grey Floor Paint Kit, photo 7" loading="lazy" data-idx="6"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button><button type="button" class="dot" data-idx="6" aria-label="Photo 7"></button></div></div>
-              <span class="product-finish-tag" id="kitFinishTag">Satin</span>
-            </div>
+              <div class="product-name" itemprop="name">Epoxy Floor Paint — 1 Gallon (Smoke Grey)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">YOA-DD01</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="59.99">59.99</span></span> <span class="unit">/ 1 Gallon</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">One-gallon epoxy floor paint for garages, basements and workshops. Single-component, low VOC, scratch resistant and ready to use — stir and roll.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>1 Gallon / 3.79kg</strong></div><div class="spec"><span>Formula</span><strong>Single-component</strong></div><div class="spec"><span>VOC</span><strong>Low</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">Smoke Grey</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#7d8489" role="radio" aria-checked="true" aria-label="Smoke Grey" title="Smoke Grey" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#7a7f84" role="radio" aria-checked="false" aria-label="Medium Gray" title="Medium Gray" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#c4c8ca" role="radio" aria-checked="false" aria-label="Light Gray" title="Light Gray" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#3d7ea6" role="radio" aria-checked="false" aria-label="Lake Blue" title="Lake Blue" data-idx="3"></button><button type="button" class="cat-colour-btn" style="background:#a8c69f" role="radio" aria-checked="false" aria-label="Light Green" title="Light Green" data-idx="4"></button><button type="button" class="cat-colour-btn" style="background:#f2c230" role="radio" aria-checked="false" aria-label="Yellow" title="Yellow" data-idx="5"></button><button type="button" class="cat-colour-btn" style="background:#b3312a" role="radio" aria-checked="false" aria-label="Red" title="Red" data-idx="6"></button><button type="button" class="cat-colour-btn" style="background:#9ec7e0" role="radio" aria-checked="false" aria-label="Light Blue" title="Light Blue" data-idx="7"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black" title="Black" data-idx="8"></button><button type="button" class="cat-colour-btn" style="background:#d9c7a7" role="radio" aria-checked="false" aria-label="Beige" title="Beige" data-idx="9"></button><button type="button" class="cat-colour-btn" style="background:#f5f5f2" role="radio" aria-checked="false" aria-label="White" title="White" data-idx="10"></button><button type="button" class="cat-colour-btn" style="background:#9ec7e0" role="radio" aria-checked="false" aria-label="Light Blue Semi-Gloss" title="Light Blue Semi-Gloss" data-idx="11"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black Semi-Gloss" title="Black Semi-Gloss" data-idx="12"></button><button type="button" class="cat-colour-btn" style="background:#8fa3a8" role="radio" aria-checked="false" aria-label="Concrete Primer Sea Gray" title="Concrete Primer Sea Gray" data-idx="13"></button></div></div>
+              <div class="product-buy" data-sku="YOA-DD01"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="YOA-DD01" data-name="Epoxy Floor Paint — 1 Gallon (Smoke Grey)" data-price="59.99" data-unit="/ 1 Gallon" data-price-id="price_1UmwOM7v9C0npdRuJLtiJsov" data-colour="Smoke Grey">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="ceramic32" data-category="Ceramic Tile &amp; Tub Kits" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="TCQD63204"><img class="carousel-slide active" itemprop="image" src="products/dsep-fgq-05-1.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit — 32oz (Black), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" itemprop="image" src="products/dsep-fgq-05-2.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit — 32oz (Black), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" itemprop="image" src="products/dsep-fgq-05-3.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit — 32oz (Black), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" itemprop="image" src="products/dsep-fgq-05-4.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit — 32oz (Black), photo 4" loading="lazy" data-idx="3"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button></div></div>
+              <span class="product-finish-tag">Brush-On</span></div>
             <div class="product-body">
-              <div class="product-name" id="kitName" itemprop="name">White Floor Paint Kit</div>
-              <div class="product-sku">SKU: <span itemprop="sku" id="kitSku">D1DPB30</span></div>
-              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">
-                <span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="216.99">216.99</span></span>
-                <span class="unit">5 Gallon (640 Fl Oz)</span>
-                <link itemprop="availability" href="https://schema.org/InStock">
-                <link itemprop="itemCondition" href="https://schema.org/NewCondition">
-                <meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products">
-              </div>
-              <p class="product-desc" id="kitDesc" itemprop="description">Professional Floor Paint Kit — White, 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages &amp; basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days — fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.</p>
-              <div class="product-meta">
-                <span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span>
-                <span class="badge">New</span>
-              </div>
-              <div class="product-specs" id="kitSpecs"><div class="spec"><span>Size</span><strong>5 Gallon</strong></div><div class="spec"><span>Coverage</span><strong>800–1000 sq ft</strong></div><div class="spec"><span>Full Cure</span><strong>5 days</strong></div><div class="spec"><span>Finish</span><strong>Satin</strong></div></div>
-              <div class="kit-colour-picker" id="kitColourPicker">
-                <div class="kit-colour-label">Colour: <strong id="kitColourName">White</strong></div>
-                <div class="kit-colours" role="radiogroup" aria-label="Choose a colour">
-                  <button type="button" class="kit-colour-btn sw-white selected" role="radio" aria-checked="true" aria-label="White" title="White" data-colour="White" data-sku="D1DPB30" data-price-id="price_1UlMgA7v9C0npdRu88Pqi1MO"></button>
-                  <button type="button" class="kit-colour-btn sw-black" role="radio" aria-checked="false" aria-label="Black" title="Black" data-colour="Black" data-sku="D1CKQ-35" data-price-id="price_1UlMh07v9C0npdRu5G8pIJOY"></button>
-                  <button type="button" class="kit-colour-btn sw-smoke" role="radio" aria-checked="false" aria-label="Sea Gray" title="Sea Gray" data-colour="Sea Gray" data-sku="D1CKQ-24" data-price-id="price_1UlMh07v9C0npdRuzKrbx5RL"></button>
-                  <button type="button" class="kit-colour-btn sw-charcoal" role="radio" aria-checked="false" aria-label="Gray" title="Gray" data-colour="Gray" data-sku="D1CKQ-32" data-price-id="price_1UlMh17v9C0npdRu8m4795Lz"></button>
-                  <button type="button" class="kit-colour-btn sw-amber" role="radio" aria-checked="false" aria-label="Yellow" title="Yellow" data-colour="Yellow" data-sku="D1DPB-V07" data-price-id="price_1UlMh07v9C0npdRu7S2y5LX7"></button>
-                  <button type="button" class="kit-colour-btn sw-smokegrey" role="radio" aria-checked="false" aria-label="Smoke Grey" title="Smoke Grey" data-colour="Smoke Grey" data-sku="DSEP-CMB-04" data-price-id="price_1UlUp57v9C0npdRuLycJHQac"></button>
-                </div>
-                <p class="kit-discount-note">Buy 2+ kits &mdash; every kit after the first is 8% off ($199.63).</p>
-              </div>
-              <div class="product-buy" id="kitBuy" data-sku="D1DPB30">
-                <button type="button" class="btn btn-primary add-to-cart-btn" id="kitAddBtn" data-sku="D1DPB30" data-name="White Floor Paint Kit" data-price="216.99" data-unit="5 Gallon (640 Fl Oz)" data-price-id="price_1UlMgA7v9C0npdRu88Pqi1MO" data-colour="White">Add to Cart</button>
-              </div>
-            </div>
-          </div></div>
-        <p class="price-note" style="margin-top: 32px">
-          Volume discounts available on orders of 5+ kits. All kits ship within
-          3–5 business days from the nearest distribution center.
-        </p>
+              <div class="product-name" itemprop="name">Ceramic Tile &amp; Tub Refinishing Kit — 32oz (Black)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">TCQD63204</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="31.80">31.80</span></span> <span class="unit">/ 32oz kit</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">Brush-on refinishing kit for ceramic tile, tubs, sinks and countertops. Includes curing agent and tools; apply a second coat 24 hours after the first.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>32oz</strong></div><div class="spec"><span>Coverage</span><strong>50–60 sq ft</strong></div><div class="spec"><span>Cure</span><strong>24 hours</strong></div><div class="spec"><span>Finish</span><strong>Gloss</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">Black</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#1c1c1e" role="radio" aria-checked="true" aria-label="Black" title="Black" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#4a4f53" role="radio" aria-checked="false" aria-label="Deep Gray" title="Deep Gray" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#f5f5f2" role="radio" aria-checked="false" aria-label="White" title="White" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#5a5f63" role="radio" aria-checked="false" aria-label="Gray 35oz" title="Gray 35oz" data-idx="3"></button></div></div>
+              <div class="product-buy" data-sku="TCQD63204"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="TCQD63204" data-name="Ceramic Tile &amp; Tub Refinishing Kit — 32oz (Black)" data-price="31.80" data-unit="/ 32oz kit" data-price-id="price_1UlOPq7v9C0npdRuml3Ejl45" data-colour="Black">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="ceramic16" data-category="Ceramic Tile &amp; Tub Kits" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="TCQD61601"><img class="carousel-slide active" itemprop="image" src="products/tcqd61601-1.jpg" alt="Ceramic Tile &amp; Tub Refinishing Kit — 16oz (White), photo 1" loading="lazy" data-idx="0"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button></div></div>
+              <span class="product-finish-tag">Brush-On</span></div>
+            <div class="product-body">
+              <div class="product-name" itemprop="name">Ceramic Tile &amp; Tub Refinishing Kit — 16oz (White)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">TCQD61601</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="22.99">22.99</span></span> <span class="unit">/ 16oz kit</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">Smaller brush-on refinishing kit for ceramic tile, tubs, sinks and countertops — ideal for touch-ups and single fixtures.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>16oz</strong></div><div class="spec"><span>Coverage</span><strong>~25 sq ft</strong></div><div class="spec"><span>Cure</span><strong>24 hours</strong></div><div class="spec"><span>Finish</span><strong>Gloss</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">White</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#f5f5f2" role="radio" aria-checked="true" aria-label="White" title="White" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black" title="Black" data-idx="1"></button></div></div>
+              <div class="product-buy" data-sku="TCQD61601"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="TCQD61601" data-name="Ceramic Tile &amp; Tub Refinishing Kit — 16oz (White)" data-price="22.99" data-unit="/ 16oz kit" data-price-id="price_1UmwOh7v9C0npdRubGOYYj9p" data-colour="White">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="spray" data-category="Spray Paint" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="penqi-1"><img class="carousel-slide active" itemprop="image" src="products/dsep-chm-01-2.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-3.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-4.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-5.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-6.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 5" loading="lazy" data-idx="4"><img class="carousel-slide" itemprop="image" src="products/dsep-chm-01-7.jpg" alt="Tub &amp; Tile Spray Paint (White), photo 6" loading="lazy" data-idx="5"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button><button type="button" class="dot" data-idx="5" aria-label="Photo 6"></button></div></div>
+              <span class="product-finish-tag">Aerosol Spray</span></div>
+            <div class="product-body">
+              <div class="product-name" itemprop="name">Tub &amp; Tile Spray Paint (White)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">penqi-1</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="15.89">15.89</span></span> <span class="unit">/ 450ml can</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">Aerosol refinishing spray for porcelain, fibreglass and ceramic tubs, tile and sinks — dries to a hard, semi-gloss finish built for high-humidity bathrooms.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>450ml</strong></div><div class="spec"><span>Coverage</span><strong>12–17 sq ft per can</strong></div><div class="spec"><span>Dry</span><strong>1–6 hours</strong></div><div class="spec"><span>Finish</span><strong>Semi-gloss</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">White</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#f5f5f2" role="radio" aria-checked="true" aria-label="White" title="White" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black" title="Black" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#f5f5f2" role="radio" aria-checked="false" aria-label="White 2-Pack" title="White 2-Pack" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black 2-Pack" title="Black 2-Pack" data-idx="3"></button></div></div>
+              <div class="product-buy" data-sku="penqi-1"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="penqi-1" data-name="Tub &amp; Tile Spray Paint (White)" data-price="15.89" data-unit="/ 450ml can" data-price-id="price_1UlOPe7v9C0npdRuk3xmGQPu" data-colour="White">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="marine32" data-category="Marine Paint &amp; Primer" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="CQ304H"><img class="carousel-slide active" itemprop="image" src="products/dsep-vlm-06-1.jpg" alt="Marine Anti-Rust Paint — 32oz (Gray), photo 1" loading="lazy" data-idx="0"><img class="carousel-slide" itemprop="image" src="products/dsep-vlm-06-2.jpg" alt="Marine Anti-Rust Paint — 32oz (Gray), photo 2" loading="lazy" data-idx="1"><img class="carousel-slide" itemprop="image" src="products/dsep-vlm-06-3.jpg" alt="Marine Anti-Rust Paint — 32oz (Gray), photo 3" loading="lazy" data-idx="2"><img class="carousel-slide" itemprop="image" src="products/dsep-vlm-06-4.jpg" alt="Marine Anti-Rust Paint — 32oz (Gray), photo 4" loading="lazy" data-idx="3"><img class="carousel-slide" itemprop="image" src="products/dsep-vlm-06-5.jpg" alt="Marine Anti-Rust Paint — 32oz (Gray), photo 5" loading="lazy" data-idx="4"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button><button type="button" class="dot" data-idx="1" aria-label="Photo 2"></button><button type="button" class="dot" data-idx="2" aria-label="Photo 3"></button><button type="button" class="dot" data-idx="3" aria-label="Photo 4"></button><button type="button" class="dot" data-idx="4" aria-label="Photo 5"></button></div></div>
+              <span class="product-finish-tag">Marine</span></div>
+            <div class="product-body">
+              <div class="product-name" itemprop="name">Marine Anti-Rust Paint — 32oz (Gray)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">CQ304H</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="28.99">28.99</span></span> <span class="unit">/ 32oz</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">Water-based marine anti-rust paint for wood, fibreglass and metal above the waterline — flexible, easy to brush, with strong UV resistance.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>32oz / 1kg</strong></div><div class="spec"><span>Base</span><strong>Water-based</strong></div><div class="spec"><span>Use</span><strong>Above waterline</strong></div><div class="spec"><span>Finish</span><strong>Semi-gloss</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">Gray</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#5a5f63" role="radio" aria-checked="true" aria-label="Gray" title="Gray" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#f5f5f2" role="radio" aria-checked="false" aria-label="White" title="White" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black" title="Black" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#b3312a" role="radio" aria-checked="false" aria-label="Red" title="Red" data-idx="3"></button><button type="button" class="cat-colour-btn" style="background:#2f5f9e" role="radio" aria-checked="false" aria-label="Blue" title="Blue" data-idx="4"></button></div></div>
+              <div class="product-buy" data-sku="CQ304H"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="CQ304H" data-name="Marine Anti-Rust Paint — 32oz (Gray)" data-price="28.99" data-unit="/ 32oz" data-price-id="price_1UlOPq7v9C0npdRubRMK0IqQ" data-colour="Gray">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="marine1" data-category="Marine Paint &amp; Primer" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="CQ304H-1GAL"><img class="carousel-slide active" itemprop="image" src="products/cq304h-1gal-1.jpg" alt="Marine Anti-Rust Paint — 1 Gallon (Gray), photo 1" loading="lazy" data-idx="0"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button></div></div>
+              <span class="product-finish-tag">Marine</span></div>
+            <div class="product-body">
+              <div class="product-name" itemprop="name">Marine Anti-Rust Paint — 1 Gallon (Gray)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">CQ304H-1GAL</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="79.99">79.99</span></span> <span class="unit">/ 1 Gallon</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">One-gallon marine anti-rust paint for wood, fibreglass and metal above the waterline — flexible, easy to brush, with strong UV resistance.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>1 Gallon / 3.79kg</strong></div><div class="spec"><span>Base</span><strong>Water-based</strong></div><div class="spec"><span>Use</span><strong>Above waterline</strong></div><div class="spec"><span>Finish</span><strong>Semi-gloss</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">Gray</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#5a5f63" role="radio" aria-checked="true" aria-label="Gray" title="Gray" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#f5f5f2" role="radio" aria-checked="false" aria-label="White" title="White" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black" title="Black" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#8e3b2f" role="radio" aria-checked="false" aria-label="Iron Red" title="Iron Red" data-idx="3"></button><button type="button" class="cat-colour-btn" style="background:#2f5f9e" role="radio" aria-checked="false" aria-label="Blue" title="Blue" data-idx="4"></button></div></div>
+              <div class="product-buy" data-sku="CQ304H-1GAL"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="CQ304H-1GAL" data-name="Marine Anti-Rust Paint — 1 Gallon (Gray)" data-price="79.99" data-unit="/ 1 Gallon" data-price-id="price_1UmwOr7v9C0npdRuoddYd8aJ" data-colour="Gray">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="antirust" data-category="Anti-Rust &amp; Waterproof" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="D1FXQ-A01"><img class="carousel-slide active" itemprop="image" src="products/d1fxq-a01-1.jpg" alt="Water-Based Anti-Rust Paint — 1 Gallon (White), photo 1" loading="lazy" data-idx="0"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button></div></div>
+              <span class="product-finish-tag">Anti-Rust</span></div>
+            <div class="product-body">
+              <div class="product-name" itemprop="name">Water-Based Anti-Rust Paint — 1 Gallon (White)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">D1FXQ-A01</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="54.99">54.99</span></span> <span class="unit">/ 1 Gallon</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">Water-based anti-rust enamel for metal gates, railings, machinery and equipment — direct to metal, low odour, easy clean-up.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Size</span><strong>1 Gallon</strong></div><div class="spec"><span>Base</span><strong>Water-based</strong></div><div class="spec"><span>Use</span><strong>Metal</strong></div><div class="spec"><span>Finish</span><strong>Semi-gloss</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">White</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#f5f5f2" role="radio" aria-checked="true" aria-label="White" title="White" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black" title="Black" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#b3312a" role="radio" aria-checked="false" aria-label="Red" title="Red" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#2f5f9e" role="radio" aria-checked="false" aria-label="Blue" title="Blue" data-idx="3"></button></div></div>
+              <div class="product-buy" data-sku="D1FXQ-A01"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="D1FXQ-A01" data-name="Water-Based Anti-Rust Paint — 1 Gallon (White)" data-price="54.99" data-unit="/ 1 Gallon" data-price-id="price_1UmwOx7v9C0npdRuje34Mkfk" data-colour="White">Add to Cart</button></div>
+            </div></div>
+          <div class="product-card" data-card="waterproof" data-category="Anti-Rust &amp; Waterproof" itemscope="" itemtype="https://schema.org/Product">
+            <div class="product-swatch"><div class="carousel" data-managed="true" data-sku="FSQ-A01"><img class="carousel-slide active" itemprop="image" src="products/fsq-a01-1.jpg" alt="Waterproof Coating (Clear Asphalt 32oz), photo 1" loading="lazy" data-idx="0"><button type="button" class="carousel-arrow prev" aria-label="Previous photo">‹</button><button type="button" class="carousel-arrow next" aria-label="Next photo">›</button><div class="carousel-dots"><button type="button" class="dot active" data-idx="0" aria-label="Photo 1"></button></div></div>
+              <span class="product-finish-tag">Waterproof</span></div>
+            <div class="product-body">
+              <div class="product-name" itemprop="name">Waterproof Coating (Clear Asphalt 32oz)</div>
+              <div class="product-sku">SKU: <span itemprop="sku">FSQ-A01</span></div>
+              <div class="product-price" itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><span class="amount"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="29.99">29.99</span></span> <span class="unit">/ 32oz</span><link itemprop="availability" href="https://schema.org/InStock"><link itemprop="itemCondition" href="https://schema.org/NewCondition"><meta itemprop="url" content="https://doublesidedepoxy.wareplatform.com/#products"></div>
+              <p class="product-desc" itemprop="description">Waterproof coating for roofs, walls, basements and bathrooms — seals cracks and stops leaks with a flexible, weather-resistant membrane.</p>
+              <div class="product-meta"><span class="badge" itemprop="brand" itemscope="" itemtype="https://schema.org/Brand"><span itemprop="name">ShangTianFeng</span></span><span class="badge">New</span></div>
+              <div class="product-specs"><div class="spec"><span>Type</span><strong>Asphalt / Rubber</strong></div><div class="spec"><span>Use</span><strong>Roof, wall, basement</strong></div><div class="spec"><span>Application</span><strong>Brush or roll</strong></div><div class="spec"><span>Finish</span><strong>Membrane</strong></div></div>
+              <div class="colour-picker"><div class="colour-label">Colour: <strong class="colour-name">Clear Asphalt 32oz</strong></div><div class="colour-btns" role="radiogroup" aria-label="Choose colour"><button type="button" class="cat-colour-btn selected" style="background:#8a8f93" role="radio" aria-checked="true" aria-label="Clear Asphalt 32oz" title="Clear Asphalt 32oz" data-idx="0"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black Asphalt 32oz" title="Black Asphalt 32oz" data-idx="1"></button><button type="button" class="cat-colour-btn" style="background:#8a8f93" role="radio" aria-checked="false" aria-label="Clear Asphalt 1 Gallon" title="Clear Asphalt 1 Gallon" data-idx="2"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black Asphalt 1 Gallon" title="Black Asphalt 1 Gallon" data-idx="3"></button><button type="button" class="cat-colour-btn" style="background:#8a8f93" role="radio" aria-checked="false" aria-label="Clear Rubber 32oz" title="Clear Rubber 32oz" data-idx="4"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black Rubber 32oz" title="Black Rubber 32oz" data-idx="5"></button><button type="button" class="cat-colour-btn" style="background:#8a8f93" role="radio" aria-checked="false" aria-label="Clear Rubber 1 Gallon" title="Clear Rubber 1 Gallon" data-idx="6"></button><button type="button" class="cat-colour-btn" style="background:#1c1c1e" role="radio" aria-checked="false" aria-label="Black Rubber 1 Gallon" title="Black Rubber 1 Gallon" data-idx="7"></button></div></div>
+              <div class="product-buy" data-sku="FSQ-A01"><button type="button" class="btn btn-primary add-to-cart-btn" data-sku="FSQ-A01" data-name="Waterproof Coating (Clear Asphalt 32oz)" data-price="29.99" data-unit="/ 32oz" data-price-id="price_1UmwP27v9C0npdRuE48QPjU2" data-colour="Clear Asphalt 32oz">Add to Cart</button></div>
+            </div></div>
+        </div>
       </div>
-    </section>
+    
+    
 
     <!-- ========== GALLERY ========== -->
+    </section>
+
     <section class="gallery" id="gallery">
       <div class="container">
         <div class="section-head">
@@ -3290,863 +3264,84 @@
   
 
 
-    <script>
-      // ---------- Floor Paint Kit colour picker ----------
-      // One card, six colours. Picking a colour swaps the card photos, SKU,
-      // name, description and the Add to Cart data (SKU + Stripe price ID).
-      // Smoke Grey (the former standalone Floor & Wall kit) carries its own
-      // description, specs, finish tag and photo list; the other five share
-      // the template description/specs/tag.
-      // The kit carousel is managed here, not by the generic carousel code
-      // above (it carries data-managed="true" and is skipped there).
-      (function () {
-        var COLOURS = [
-          { name: "White", sku: "D1DPB30", swatch: "sw-white", priceId: "price_1UlMgA7v9C0npdRu88Pqi1MO", descColour: "White" },
-          { name: "Black", sku: "D1CKQ-35", swatch: "sw-black", priceId: "price_1UlMh07v9C0npdRu5G8pIJOY", descColour: "Black" },
-          { name: "Gray", sku: "D1CKQ-32", swatch: "sw-charcoal", priceId: "price_1UlMh17v9C0npdRu8m4795Lz", descColour: "Gray (dark slate)" },
-          { name: "Sea Gray", sku: "D1CKQ-24", swatch: "sw-smoke", priceId: "price_1UlMh07v9C0npdRuzKrbx5RL", descColour: "Sea Gray" },
-          { name: "Yellow", sku: "D1DPB-V07", swatch: "sw-amber", priceId: "price_1UlMh07v9C0npdRu7S2y5LX7", descColour: "Yellow" },
-          { name: "Smoke Grey", sku: "DSEP-CMB-04", swatch: "sw-smokegrey", priceId: "price_1UlUp57v9C0npdRuLycJHQac",
-            desc: "A high-gloss smoke grey epoxy-resin floor and wall coating built for heavy vehicle traffic — foot-traffic ready in 3 days, full vehicle traffic in 7.",
-            finishTag: "Gloss",
-            specs: "<div class=\"spec\"><span>Size</span><strong>5 Gallon</strong></div><div class=\"spec\"><span>Coverage</span><strong>up to 800 sq ft</strong></div><div class=\"spec\"><span>Cure Time</span><strong>3 days (foot) / 7 days (vehicle)</strong></div><div class=\"spec\"><span>Finish</span><strong>Gloss</strong></div>",
-            photos: ["products/dsep-cmb-04-1.jpg", "products/dsep-cmb-04-2.jpg", "products/dsep-cmb-04-3.jpg", "products/dsep-cmb-04-5.jpg", "products/dsep-cmb-04-6.jpg", "products/dsep-cmb-04-7.jpg", "products/dsep-cmb-04-8.jpg"] }
-        ];
-        var DESC_TAIL = ", 5 Gallon (640 Fl Oz). Covers 800-1000 sq.ft. Acrylic concrete coating for garages & basements. Single component formula, scratch resistant, low VOC, ready to use. Indoor and outdoor compatible. Drive on after 3 days \u2014 fully cures in less than a weekend. Walk on after 3 days, park after 7 days. Apply when temperature is 60-85F (15.5-29.4C) and humidity is below 80%. Do NOT apply when temperatures are below 50F.";
+    
 
-        var card = document.getElementById("kitCard");
-        if (!card) return;
-        var swatchEl = document.getElementById("kitSwatch");
-        var carousel = document.getElementById("kitCarousel");
-        var nameEl = document.getElementById("kitName");
-        var skuEl = document.getElementById("kitSku");
-        var descEl = document.getElementById("kitDesc");
-        var specsEl = document.getElementById("kitSpecs");
-        var finishTagEl = document.getElementById("kitFinishTag");
-        var defaultSpecs = specsEl.innerHTML;
-        var defaultFinishTag = finishTagEl.textContent;
-        var colourNameEl = document.getElementById("kitColourName");
-        var buyWrap = document.getElementById("kitBuy");
-        var addBtn = document.getElementById("kitAddBtn");
-        var pickerBtns = Array.prototype.slice.call(
-          document.querySelectorAll("#kitColourPicker .kit-colour-btn"));
+    
 
-        // The generic description clamp above only adds a "More" button at
-        // page load; Smoke Grey's description is far shorter than the kit
-        // template, so this card manages its own button on every switch.
-        var moreBtn = descEl.nextElementSibling;
-        if (!moreBtn || !moreBtn.classList.contains("desc-more")) {
-          moreBtn = document.createElement("button");
-          moreBtn.type = "button";
-          moreBtn.className = "desc-more";
-          moreBtn.textContent = "More";
-          descEl.insertAdjacentElement("afterend", moreBtn);
-          moreBtn.addEventListener("click", function () {
-            var open = descEl.classList.toggle("is-open");
-            moreBtn.textContent = open ? "Less" : "More";
-          });
-        }
 
-        var slides = [], dots = [], failed = [], currentSlide = 0;
+    
 
-        function slideSrc(colour, i) {
-          return "products/" + colour.sku.toLowerCase() + "-" + (i + 1) + ".jpg";
-        }
-        function validIndexes() {
-          var idxs = [];
-          slides.forEach(function (s, i) { if (!failed[i]) idxs.push(i); });
-          return idxs;
-        }
-        function refreshState() {
-          var valid = validIndexes();
-          dots.forEach(function (d, i) { d.style.display = failed[i] ? "none" : ""; });
-          if (valid.length === 0) {
-            carousel.classList.add("no-photos");
-          } else if (valid.length === 1) {
-            carousel.classList.add("single-photo");
-          } else {
-            carousel.classList.remove("single-photo");
-          }
-        }
-        function showSlide(i) {
-          var valid = validIndexes();
-          if (valid.length === 0) return;
-          if (valid.indexOf(i) === -1) i = valid[0];
-          currentSlide = i;
-          slides.forEach(function (s, idx) { s.classList.toggle("active", idx === currentSlide); });
-          dots.forEach(function (d, idx) { d.classList.toggle("active", idx === currentSlide); });
-        }
-        function step(dir) {
-          var valid = validIndexes();
-          if (valid.length < 2) return;
-          var pos = valid.indexOf(currentSlide);
-          pos = (pos + dir + valid.length) % valid.length;
-          showSlide(valid[pos]);
-        }
-        function updateCarousel(colour) {
-          // The 7 slide <img> elements stay put (so the photo-zoom click
-          // handlers bound at page load keep working); only their sources
-          // change. Five colours have 6 photos, Smoke Grey has 7 — slots
-          // beyond the selected colour's photo count are hidden.
-          // Failed/visibility state is reset for the new colour.
-          var photos = colour.photos || [0, 1, 2, 3, 4, 5].map(function (i) {
-            return slideSrc(colour, i);
-          });
-          slides.forEach(function (img, i) {
-            if (i < photos.length) {
-              img.setAttribute("src", photos[i]);
-              img.setAttribute("alt", colour.name + " Floor Paint Kit, photo " + (i + 1));
-              img.style.display = "";
-              failed[i] = false;
-            } else {
-              img.style.display = "none";
-              failed[i] = true;
-            }
-            img.classList.toggle("active", i === 0);
-          });
-          dots.forEach(function (d, i) {
-            d.style.display = i < photos.length ? "" : "none";
-            d.classList.toggle("active", i === 0);
-          });
-          carousel.classList.remove("no-photos", "single-photo");
-          currentSlide = 0;
-          refreshState();
-        }
-        function selectColour(colour) {
-          swatchEl.className = "product-swatch " + colour.swatch;
-          carousel.setAttribute("data-sku", colour.sku);
-          buyWrap.setAttribute("data-sku", colour.sku);
-          nameEl.textContent = colour.name + " Floor Paint Kit";
-          skuEl.textContent = colour.sku;
-          descEl.textContent = colour.desc ||
-            ("Professional Floor Paint Kit \u2014 " + colour.descColour + DESC_TAIL);
-          descEl.classList.remove("is-open");
-          moreBtn.textContent = "More";
-          moreBtn.style.display =
-            descEl.scrollHeight > descEl.clientHeight + 1 ? "" : "none";
-          specsEl.innerHTML = colour.specs || defaultSpecs;
-          finishTagEl.textContent = colour.finishTag || defaultFinishTag;
-          colourNameEl.textContent = colour.name;
-          addBtn.setAttribute("data-sku", colour.sku);
-          addBtn.setAttribute("data-name", colour.name + " Floor Paint Kit");
-          addBtn.setAttribute("data-price", "216.99");
-          addBtn.setAttribute("data-unit", "5 Gallon (640 Fl Oz)");
-          addBtn.setAttribute("data-price-id", colour.priceId);
-          addBtn.setAttribute("data-colour", colour.name);
-          pickerBtns.forEach(function (b) {
-            var on = b.getAttribute("data-colour") === colour.name;
-            b.classList.toggle("selected", on);
-            b.setAttribute("aria-checked", on ? "true" : "false");
-          });
-          updateCarousel(colour);
-        }
 
-        pickerBtns.forEach(function (b) {
-          b.addEventListener("click", function () {
-            var name = b.getAttribute("data-colour");
-            COLOURS.forEach(function (c) { if (c.name === name) selectColour(c); });
-          });
-        });
+    
 
-        // Wire the kit carousel once (slides/dots/arrows are persistent —
-        // only their image sources change per colour).
-        slides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
-        dots = Array.prototype.slice.call(carousel.querySelectorAll(".dot"));
-        failed = slides.map(function () { return false; });
-        slides.forEach(function (img, i) {
-          img.addEventListener("error", function () {
-            failed[i] = true;
-            img.style.display = "none";
-            refreshState();
-            if (currentSlide === i) showSlide(validIndexes()[0]);
-          });
-        });
-        var prevBtn = carousel.querySelector(".carousel-arrow.prev");
-        var nextBtn = carousel.querySelector(".carousel-arrow.next");
-        if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
-        if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
-        dots.forEach(function (d) {
-          d.addEventListener("click", function () {
-            showSlide(parseInt(d.getAttribute("data-idx"), 10));
-          });
-        });
 
-        // Touch swipe (attached once).
-        var touchStartX = null;
-        carousel.addEventListener("touchstart", function (e) {
-          touchStartX = e.changedTouches[0].clientX;
-        }, { passive: true });
-        carousel.addEventListener("touchend", function (e) {
-          if (touchStartX === null) return;
-          var dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 40) step(dx > 0 ? -1 : 1);
-          touchStartX = null;
-        });
-
-        selectColour(COLOURS[0]); // default: White
-      })();
-    </script>
+    
 
     <script>
-      // ---------- Tub & Tile Spray Paint colour picker ----------
-      // One card, two colours (White single can / Black 2-pack). Picking a
-      // colour swaps the card photos, name, SKU, price + unit, description,
-      // specs, finish tag and the Add to Cart data (SKU + Stripe price ID).
-      // The spray carousel is managed here, not by the generic carousel
-      // code above (it carries data-managed="true" and is skipped there).
+      // ---------- Catalogue: category filters + colour pickers ----------
       (function () {
-        var VARIANTS = [
-                  {
-                            "colour": "White",
-                            "cartName": "Tub & Tile Spray Paint (White)",
-                            "sku": "DSEP-CHM-01",
-                            "swatch": "sw-white",
-                            "priceId": "price_1UlOPe7v9C0npdRuk3xmGQPu",
-                            "price": "15.89",
-                            "unit": "/ 450ml can",
-                            "finishTag": "Aerosol Spray",
-                            "desc": "Aerosol refinishing spray for porcelain, fiberglass, and ceramic tubs, tile, and sinks \u2014 dries to a hard, semi-gloss finish built for high-humidity bathrooms.",
-                            "specs": "<div class=\"spec\"><span>Size</span><strong>450ml can</strong></div><div class=\"spec\"><span>Coverage</span><strong>~12\u201317 sq ft</strong></div><div class=\"spec\"><span>Full Cure</span><strong>5 days</strong></div><div class=\"spec\"><span>Finish</span><strong>Semi-Gloss</strong></div>",
-                            "photos": [
-                                      "products/dsep-chm-01-2.jpg",
-                                      "products/dsep-chm-01-3.jpg",
-                                      "products/dsep-chm-01-4.jpg",
-                                      "products/dsep-chm-01-5.jpg",
-                                      "products/dsep-chm-01-6.jpg",
-                                      "products/dsep-chm-01-7.jpg"
-                            ]
-                  },
-                  {
-                            "colour": "Black",
-                            "cartName": "Tub & Tile Spray Paint (Black, 2-Pack)",
-                            "sku": "DSEP-BST-01-8",
-                            "swatch": "sw-black",
-                            "priceId": "price_1UlOPt7v9C0npdRuV1KzcTwW",
-                            "price": "25.99",
-                            "unit": "30.4 Fluid Ounces/ unit",
-                            "finishTag": "High-Gloss",
-                            "desc": "DIY BATHTUB AND TILE SPRAY PAINT: Designed for ceramics Porcelain or fiberglass surface designs such as bathtubs/tile floors/walls/toilets, sinks/showers/kitchen countertops,DIY bathtub refinishing bathtub and tile spray paint. Great for refurbishing old bathtubs, sinks and showers. Bathtub Refinishing Tub and Tile Spray Paint can help you perfectly refurbish dull surfaces such,Spruce up your bathroom HIGH QUALITY TUB AND TILE PAINT: Tub and Tile Spray Paint coating will become hard after curing, just like the semi-gloss porcelain surface, with wear-resistant and heat-resistant, super protective. Ideal for high humidity environments. EASY TO USE: 1-6 hours non-stick, surface dry for 5 days before contact with water; The maximum hardness is reached in 5 days, and if it is winter, the maximum hardness is reached after 7 days of spraying. The area of a can is about 12-17 sq. ft .Apply 2 coats,let the first coat dry 60 minutes, then apply a second coat of bath top paint. GOOD QUALITY: SHANGTIANFENG spray paint can re-glaze porcelain surfaces, Uniform covering, no residue, high adhesion, no shedding, low odor,giving your bathroom a new look without the time and cost of replacing tiles and bathtubs. CERAMIC PAINT ANTICORROSIVE: Bathtub paint has the anticorrosive ability, effective resistance to acid, alkali and other chemical substances erosion, rustoleum tub and tile refinishing kit to protect ceramics from damage.",
-                            "specs": "<div class=\"spec\"><span>Surface</span><strong>Ceramic</strong></div><div class=\"spec\"><span>Size</span><strong>15.2 Fl Oz (Pack of 2)</strong></div><div class=\"spec\"><span>Paint Type</span><strong>Acrylic</strong></div><div class=\"spec\"><span>Indoor/Outdoor</span><strong>Indoor, Outdoor</strong></div>",
-                            "photos": [
-                                      "products/dsep-bst-01-8-1.jpg",
-                                      "products/dsep-bst-01-8-2.jpg",
-                                      "products/dsep-bst-01-8-3.jpg",
-                                      "products/dsep-bst-01-8-4.jpg",
-                                      "products/dsep-bst-01-8-5.jpg",
-                                      "products/dsep-bst-01-8-6.jpg",
-                                      "products/dsep-bst-01-8-7.jpg",
-                                      "products/dsep-bst-01-8-8.jpg"
-                            ]
-                  }
-        ];
-
-        var card = document.getElementById("sprayCard");
-        if (!card) return;
-        var swatchEl = document.getElementById("spraySwatch");
-        var carousel = document.getElementById("sprayCarousel");
-        var nameEl = document.getElementById("sprayName");
-        var skuEl = document.getElementById("spraySku");
-        var priceEl = document.getElementById("sprayPrice");
-        var unitEl = document.getElementById("sprayUnit");
-        var descEl = document.getElementById("sprayDesc");
-        var specsEl = document.getElementById("spraySpecs");
-        var finishTagEl = document.getElementById("sprayFinishTag");
-        var colourNameEl = document.getElementById("sprayColourName");
-        var buyWrap = document.getElementById("sprayBuy");
-        var addBtn = document.getElementById("sprayAddBtn");
-        var pickerBtns = Array.prototype.slice.call(
-          document.querySelectorAll("#sprayColourPicker .spray-colour-btn"));
-
-        // The generic description clamp above only adds a "More" button at
-        // page load; the Black description is far longer than the White
-        // one, so this card manages its own button on every colour switch.
-        var moreBtn = descEl.nextElementSibling;
-        if (!moreBtn || !moreBtn.classList.contains("desc-more")) {
-          moreBtn = document.createElement("button");
-          moreBtn.type = "button";
-          moreBtn.className = "desc-more";
-          moreBtn.textContent = "More";
-          descEl.insertAdjacentElement("afterend", moreBtn);
-          moreBtn.addEventListener("click", function () {
-            var open = descEl.classList.toggle("is-open");
-            moreBtn.textContent = open ? "Less" : "More";
+        var CATALOGUE = {"kit": [{"sku": "D1DPB30", "colour": "White", "price": "216.99", "unit": "/ 5 Gallon", "name": "Professional Floor Paint Kit (White)", "priceId": "price_1UlMgA7v9C0npdRu88Pqi1MO", "photos": ["products/d1dpb30-1.jpg", "products/d1dpb30-2.jpg", "products/d1dpb30-3.jpg", "products/d1dpb30-4.jpg", "products/d1dpb30-5.jpg", "products/d1dpb30-6.jpg"], "skuDisplay": "D1DPB30"}, {"sku": "D1CKQ-35", "colour": "Black", "price": "216.99", "unit": "/ 5 Gallon", "name": "Professional Floor Paint Kit (Black)", "priceId": "price_1UlMh07v9C0npdRu5G8pIJOY", "photos": ["products/d1ckq-35-1.jpg", "products/d1ckq-35-2.jpg", "products/d1ckq-35-3.jpg", "products/d1ckq-35-4.jpg", "products/d1ckq-35-5.jpg", "products/d1ckq-35-6.jpg"], "skuDisplay": "D1CKQ-35"}, {"sku": "D1CKQ-24", "colour": "Sea Gray", "price": "216.99", "unit": "/ 5 Gallon", "name": "Professional Floor Paint Kit (Sea Gray)", "priceId": "price_1UlMh07v9C0npdRuzKrbx5RL", "photos": ["products/d1ckq-24-1.jpg", "products/d1ckq-24-2.jpg", "products/d1ckq-24-3.jpg", "products/d1ckq-24-4.jpg", "products/d1ckq-24-5.jpg", "products/d1ckq-24-6.jpg"], "skuDisplay": "D1CKQ-24"}, {"sku": "D1CKQ-32", "colour": "Gray", "price": "216.99", "unit": "/ 5 Gallon", "name": "Professional Floor Paint Kit (Gray)", "priceId": "price_1UlMh17v9C0npdRu8m4795Lz", "photos": ["products/d1ckq-32-1.jpg", "products/d1ckq-32-2.jpg", "products/d1ckq-32-3.jpg", "products/d1ckq-32-4.jpg", "products/d1ckq-32-5.jpg", "products/d1ckq-32-6.jpg"], "skuDisplay": "D1CKQ-32"}, {"sku": "D1DPB-V07", "colour": "Yellow", "price": "216.99", "unit": "/ 5 Gallon", "name": "Professional Floor Paint Kit (Yellow)", "priceId": "price_1UlMh07v9C0npdRu7S2y5LX7", "photos": ["products/d1dpb-v07-1.jpg", "products/d1dpb-v07-2.jpg", "products/d1dpb-v07-3.jpg", "products/d1dpb-v07-4.jpg", "products/d1dpb-v07-5.jpg", "products/d1dpb-v07-6.jpg"], "skuDisplay": "D1DPB-V07"}, {"sku": "D1DPB-V03", "colour": "Smoke Grey", "price": "216.99", "unit": "/ 5 Gallon", "name": "Professional Floor Paint Kit (Smoke Grey)", "priceId": "price_1UlUp57v9C0npdRuLycJHQac", "photos": ["products/dsep-cmb-04-1.jpg", "products/dsep-cmb-04-2.jpg", "products/dsep-cmb-04-3.jpg", "products/dsep-cmb-04-5.jpg", "products/dsep-cmb-04-6.jpg", "products/dsep-cmb-04-7.jpg", "products/dsep-cmb-04-8.jpg"], "skuDisplay": "D1DPB-V03 / D1DPB16 / D1DPB29"}, {"sku": "D1DPB-V04", "colour": "Lake Blue", "price": "216.99", "unit": "/ 5 Gallon", "name": "Professional Floor Paint Kit (Lake Blue)", "priceId": "price_1UmwNz7v9C0npdRui77TRY55", "photos": ["products/d1dpb-v04-1.jpg"], "skuDisplay": "D1DPB-V04"}, {"sku": "D1DPB-V05", "colour": "Red", "price": "216.99", "unit": "/ 5 Gallon", "name": "Professional Floor Paint Kit (Red)", "priceId": "price_1UmwO17v9C0npdRuL78Sr8A2", "photos": ["products/d1dpb-v05-1.jpg"], "skuDisplay": "D1DPB-V05"}, {"sku": "D1DPB-V06", "colour": "Green", "price": "216.99", "unit": "/ 5 Gallon", "name": "Professional Floor Paint Kit (Green)", "priceId": "price_1UmwO27v9C0npdRuQqSK7LPI", "photos": ["products/d1dpb-v06-1.jpg"], "skuDisplay": "D1DPB-V06"}], "acrylic": [{"sku": "D1CKQ-13", "colour": "Smoky Gray", "price": "186.99", "unit": "/ 5 Gallon", "name": "Concrete Floor Paint \u2014 Acrylic (Smoky Gray)", "priceId": "price_1UlOPm7v9C0npdRuQMA24ddR", "photos": ["products/dsep-acf-02-1.jpg", "products/dsep-acf-02-3.jpg", "products/dsep-acf-02-4.jpg", "products/dsep-acf-02-5.jpg", "products/dsep-acf-02-6.jpg", "products/dsep-acf-02-7.jpg", "products/dsep-acf-02-8.jpg"], "skuDisplay": "D1CKQ-13"}, {"sku": "D1DPB-V10", "colour": "Lake Blue", "price": "186.99", "unit": "/ 5 Gallon", "name": "Concrete Floor Paint \u2014 Acrylic (Lake Blue)", "priceId": "price_1UlOPn7v9C0npdRuBfpmpSRc", "photos": ["products/dsep-sps-03-1.jpg", "products/dsep-sps-03-2.jpg", "products/dsep-sps-03-4.jpg", "products/dsep-sps-03-5.jpg", "products/dsep-sps-03-6.jpg", "products/dsep-sps-03-7.jpg", "products/dsep-sps-03-8.jpg"], "skuDisplay": "D1DPB-V10"}], "kit4": [{"sku": "D1CKQ-G01", "colour": "Black", "price": "199.99", "unit": "/ 4 Gallon", "name": "Two-Component Epoxy Floor Paint Kit \u2014 4 Gallon (Black)", "priceId": "price_1UmohD7v9C0npdRubtsf0KtB", "photos": ["products/dsep-new-09-1.jpg", "products/dsep-new-09-2.jpg", "products/dsep-new-09-3.jpg", "products/dsep-new-09-4.jpg", "products/dsep-new-09-5.jpg", "products/dsep-new-09-6.jpg", "products/dsep-new-09-7.jpg", "products/dsep-new-09-8.jpg", "products/dsep-new-09-9.jpg"], "skuDisplay": "D1CKQ-G01"}, {"sku": "D1CKQ-G02", "colour": "Medium Gray", "price": "199.99", "unit": "/ 4 Gallon", "name": "Two-Component Epoxy Floor Paint Kit \u2014 4 Gallon (Medium Gray)", "priceId": "price_1UmwO37v9C0npdRui6EczF0u", "photos": ["products/d1ckq-g02-1.jpg"], "skuDisplay": "D1CKQ-G02"}, {"sku": "D1CKQ-G03", "colour": "Silver Gray", "price": "199.99", "unit": "/ 4 Gallon", "name": "Two-Component Epoxy Floor Paint Kit \u2014 4 Gallon (Silver Gray)", "priceId": "price_1UmwO57v9C0npdRuCrBhvGDV", "photos": ["products/d1ckq-g03-1.jpg"], "skuDisplay": "D1CKQ-G03"}, {"sku": "D1CKQ-G04", "colour": "Dark Grey", "price": "199.99", "unit": "/ 4 Gallon", "name": "Two-Component Epoxy Floor Paint Kit \u2014 4 Gallon (Dark Grey)", "priceId": "price_1UmwO67v9C0npdRu3Fk23JeN", "photos": ["products/d1ckq-g04-1.jpg"], "skuDisplay": "D1CKQ-G04"}, {"sku": "D1CKQ-G05", "colour": "Cyan Blue", "price": "199.99", "unit": "/ 4 Gallon", "name": "Two-Component Epoxy Floor Paint Kit \u2014 4 Gallon (Cyan Blue)", "priceId": "price_1UmwO77v9C0npdRuAJqxDJtO", "photos": ["products/d1ckq-g05-1.jpg"], "skuDisplay": "D1CKQ-G05"}, {"sku": "D1CKQ-G06", "colour": "Red", "price": "199.99", "unit": "/ 4 Gallon", "name": "Two-Component Epoxy Floor Paint Kit \u2014 4 Gallon (Red)", "priceId": "price_1UmwO97v9C0npdRuzUncFQOq", "photos": ["products/d1ckq-g06-1.jpg"], "skuDisplay": "D1CKQ-G06"}, {"sku": "D1CKQ-G11", "colour": "Milk White", "price": "199.99", "unit": "/ 4 Gallon", "name": "Two-Component Epoxy Floor Paint Kit \u2014 4 Gallon (Milk White)", "priceId": "price_1UmwOA7v9C0npdRuraKXDo4h", "photos": ["products/d1ckq-g11-1.jpg"], "skuDisplay": "D1CKQ-G11"}, {"sku": "D1CKQ-G12", "colour": "White", "price": "199.99", "unit": "/ 4 Gallon", "name": "Two-Component Epoxy Floor Paint Kit \u2014 4 Gallon (White)", "priceId": "price_1UmwOB7v9C0npdRuEYabp5ml", "photos": ["products/d1ckq-g12-1.jpg"], "skuDisplay": "D1CKQ-G12"}], "sands": [{"sku": "D1CSQ-C01", "colour": "Dark Gray", "price": "259.99", "unit": "/ 14kg", "name": "Colour-Sand Self-Levelling Epoxy (Dark Gray)", "priceId": "price_1UmwOC7v9C0npdRuqTSgda7W", "photos": ["products/d1csq-c01-1.jpg"], "skuDisplay": "D1CSQ-C01"}, {"sku": "D1CSQ-C02", "colour": "Sea Gray", "price": "259.99", "unit": "/ 14kg", "name": "Colour-Sand Self-Levelling Epoxy (Sea Gray)", "priceId": "price_1UmwOD7v9C0npdRuPcjLnEUB", "photos": ["products/d1csq-c02-1.jpg"], "skuDisplay": "D1CSQ-C02"}, {"sku": "D1CSQ-C03", "colour": "Light Gray", "price": "259.99", "unit": "/ 14kg", "name": "Colour-Sand Self-Levelling Epoxy (Light Gray)", "priceId": "price_1UmwOF7v9C0npdRuYLHDyFJT", "photos": ["products/d1csq-c03-1.jpg"], "skuDisplay": "D1CSQ-C03"}, {"sku": "D1CSQ-C04", "colour": "Milk White", "price": "259.99", "unit": "/ 14kg", "name": "Colour-Sand Self-Levelling Epoxy (Milk White)", "priceId": "price_1UmwOG7v9C0npdRuYhFcRZK0", "photos": ["products/d1csq-c04-1.jpg"], "skuDisplay": "D1CSQ-C04"}, {"sku": "D1CSQ-C05", "colour": "Light Lake Green", "price": "259.99", "unit": "/ 14kg", "name": "Colour-Sand Self-Levelling Epoxy (Light Lake Green)", "priceId": "price_1UmwOH7v9C0npdRutSAgjIu0", "photos": ["products/d1csq-c05-1.jpg"], "skuDisplay": "D1CSQ-C05"}, {"sku": "D1CSQ-C06", "colour": "Cyan Blue", "price": "259.99", "unit": "/ 14kg", "name": "Colour-Sand Self-Levelling Epoxy (Cyan Blue)", "priceId": "price_1UmwOI7v9C0npdRuXYkqB27f", "photos": ["products/d1csq-c06-1.jpg"], "skuDisplay": "D1CSQ-C06"}, {"sku": "D1CSQ-C07", "colour": "Ice Gray", "price": "259.99", "unit": "/ 14kg", "name": "Colour-Sand Self-Levelling Epoxy (Ice Gray)", "priceId": "price_1UmwOK7v9C0npdRu0VUPsJMx", "photos": ["products/d1csq-c07-1.jpg"], "skuDisplay": "D1CSQ-C07"}, {"sku": "D1CSQ-C08", "colour": "Medium Gray", "price": "259.99", "unit": "/ 14kg", "name": "Colour-Sand Self-Levelling Epoxy (Medium Gray)", "priceId": "price_1UmwOL7v9C0npdRuoHdkNTfc", "photos": ["products/d1csq-c08-1.jpg"], "skuDisplay": "D1CSQ-C08"}], "gal1": [{"sku": "YOA-DD01", "colour": "Smoke Grey", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Smoke Grey)", "priceId": "price_1UmwOM7v9C0npdRuJLtiJsov", "photos": ["products/yoa-dd01-1.jpg"], "skuDisplay": "YOA-DD01"}, {"sku": "YOA-DD02", "colour": "Medium Gray", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Medium Gray)", "priceId": "price_1UmwOO7v9C0npdRulnwd3RTA", "photos": ["products/yoa-dd02-1.jpg"], "skuDisplay": "YOA-DD02"}, {"sku": "YOA-DD03", "colour": "Light Gray", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Light Gray)", "priceId": "price_1UmwOP7v9C0npdRu5rvqStqV", "photos": ["products/yoa-dd03-1.jpg"], "skuDisplay": "YOA-DD03"}, {"sku": "YOA-DD04", "colour": "Lake Blue", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Lake Blue)", "priceId": "price_1UmwOQ7v9C0npdRu9tnp0LXH", "photos": ["products/yoa-dd04-1.jpg"], "skuDisplay": "YOA-DD04"}, {"sku": "YOA-DD05", "colour": "Light Green", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Light Green)", "priceId": "price_1UmwOR7v9C0npdRuqUXNzYRW", "photos": ["products/yoa-dd05-1.jpg"], "skuDisplay": "YOA-DD05"}, {"sku": "YOA-DD06", "colour": "Yellow", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Yellow)", "priceId": "price_1UmwOT7v9C0npdRuGbyHcRho", "photos": ["products/yoa-dd06-1.jpg"], "skuDisplay": "YOA-DD06"}, {"sku": "YOA-DD07", "colour": "Red", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Red)", "priceId": "price_1UmwOU7v9C0npdRutjt01bYp", "photos": ["products/yoa-dd07-1.jpg"], "skuDisplay": "YOA-DD07"}, {"sku": "YOA-DD08", "colour": "Light Blue", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Light Blue)", "priceId": "price_1UmwOV7v9C0npdRukq3XabEy", "photos": ["products/yoa-dd08-1.jpg"], "skuDisplay": "YOA-DD08"}, {"sku": "YOA-DD12", "colour": "Black", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Black)", "priceId": "price_1UmwOW7v9C0npdRuTRRbmHyb", "photos": ["products/yoa-dd12-1.jpg"], "skuDisplay": "YOA-DD12"}, {"sku": "YOA-DD11", "colour": "Beige", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Beige)", "priceId": "price_1UmwOY7v9C0npdRuNGUsRMvq", "photos": ["products/yoa-dd11-1.jpg"], "skuDisplay": "YOA-DD11"}, {"sku": "YOA-DD13", "colour": "White", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (White)", "priceId": "price_1UmwOZ7v9C0npdRuXmmvGksa", "photos": ["products/yoa-dd13-1.jpg"], "skuDisplay": "YOA-DD13"}, {"sku": "YOA-DD15", "colour": "Light Blue Semi-Gloss", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Light Blue Semi-Gloss)", "priceId": "price_1UmwOa7v9C0npdRu1TVmJArK", "photos": ["products/yoa-dd15-1.jpg"], "skuDisplay": "YOA-DD15"}, {"sku": "YOA-DD16", "colour": "Black Semi-Gloss", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Black Semi-Gloss)", "priceId": "price_1UmwOc7v9C0npdRuZ6LWmnYv", "photos": ["products/yoa-dd16-1.jpg"], "skuDisplay": "YOA-DD16"}, {"sku": "YOA-DD09", "colour": "Concrete Primer Sea Gray", "price": "59.99", "unit": "/ 1 Gallon", "name": "Epoxy Floor Paint \u2014 1 Gallon (Concrete Primer Sea Gray)", "priceId": "price_1UmwOd7v9C0npdRugmEifQeI", "photos": ["products/yoa-dd09-1.jpg"], "skuDisplay": "YOA-DD09"}], "ceramic32": [{"sku": "TCQD63204", "colour": "Black", "price": "31.80", "unit": "/ 32oz kit", "name": "Ceramic Tile & Tub Refinishing Kit \u2014 32oz (Black)", "priceId": "price_1UlOPq7v9C0npdRuml3Ejl45", "photos": ["products/dsep-fgq-05-1.jpg", "products/dsep-fgq-05-2.jpg", "products/dsep-fgq-05-3.jpg", "products/dsep-fgq-05-4.jpg"], "skuDisplay": "TCQD63204"}, {"sku": "TCQD63205", "colour": "Deep Gray", "price": "31.99", "unit": "/ 32oz kit", "name": "Ceramic Tile & Tub Refinishing Kit \u2014 32oz (Deep Gray)", "priceId": "price_1UlOPs7v9C0npdRuVPN7YKfX", "photos": ["products/dsep-gct-01-7-1.jpg", "products/dsep-gct-01-7-2.jpg", "products/dsep-gct-01-7-3.jpg", "products/dsep-gct-01-7-4.jpg", "products/dsep-gct-01-7-5.jpg", "products/dsep-gct-01-7-6.jpg"], "skuDisplay": "TCQD63205"}, {"sku": "TCQD63202", "colour": "White", "price": "31.99", "unit": "/ 32oz kit", "name": "Ceramic Tile & Tub Refinishing Kit \u2014 32oz (White)", "priceId": "price_1UmwOe7v9C0npdRuH1TZeMf4", "photos": ["products/tcqd63202-1.jpg"], "skuDisplay": "TCQD63202"}, {"sku": "TCQD63206", "colour": "Gray 35oz", "price": "31.99", "unit": "/ 32oz kit", "name": "Ceramic Tile & Tub Refinishing Kit \u2014 32oz (Gray 35oz)", "priceId": "price_1UmwOf7v9C0npdRuGpgSuzDg", "photos": ["products/tcqd63206-1.jpg"], "skuDisplay": "TCQD63206"}], "ceramic16": [{"sku": "TCQD61601", "colour": "White", "price": "22.99", "unit": "/ 16oz kit", "name": "Ceramic Tile & Tub Refinishing Kit \u2014 16oz (White)", "priceId": "price_1UmwOh7v9C0npdRubGOYYj9p", "photos": ["products/tcqd61601-1.jpg"], "skuDisplay": "TCQD61601"}, {"sku": "TCQD61603", "colour": "Black", "price": "22.99", "unit": "/ 16oz kit", "name": "Ceramic Tile & Tub Refinishing Kit \u2014 16oz (Black)", "priceId": "price_1UmwOi7v9C0npdRu5bqkMx0f", "photos": ["products/tcqd61603-1.jpg"], "skuDisplay": "TCQD61603"}], "spray": [{"sku": "penqi-1", "colour": "White", "price": "15.89", "unit": "/ 450ml can", "name": "Tub & Tile Spray Paint (White)", "priceId": "price_1UlOPe7v9C0npdRuk3xmGQPu", "photos": ["products/dsep-chm-01-2.jpg", "products/dsep-chm-01-3.jpg", "products/dsep-chm-01-4.jpg", "products/dsep-chm-01-5.jpg", "products/dsep-chm-01-6.jpg", "products/dsep-chm-01-7.jpg"], "skuDisplay": "penqi-1"}, {"sku": "penqi-3", "colour": "Black", "price": "15.89", "unit": "/ 450ml can", "name": "Tub & Tile Spray Paint (Black)", "priceId": "price_1UmwOj7v9C0npdRu66AVQMZC", "photos": ["products/penqi-3-1.jpg"], "skuDisplay": "penqi-3"}, {"sku": "penqi-2", "colour": "White 2-Pack", "price": "25.99", "unit": "/ 2-pack", "name": "Tub & Tile Spray Paint (White 2-Pack)", "priceId": "price_1UmwOl7v9C0npdRuIhXy8y5b", "photos": ["products/penqi-2-1.jpg"], "skuDisplay": "penqi-2"}, {"sku": "penqi-4", "colour": "Black 2-Pack", "price": "25.99", "unit": "/ 2-pack", "name": "Tub & Tile Spray Paint (Black 2-Pack)", "priceId": "price_1UlOPt7v9C0npdRuV1KzcTwW", "photos": ["products/dsep-bst-01-8-1.jpg", "products/dsep-bst-01-8-2.jpg", "products/dsep-bst-01-8-3.jpg", "products/dsep-bst-01-8-4.jpg", "products/dsep-bst-01-8-5.jpg", "products/dsep-bst-01-8-6.jpg", "products/dsep-bst-01-8-7.jpg", "products/dsep-bst-01-8-8.jpg"], "skuDisplay": "penqi-4"}], "marine32": [{"sku": "CQ304H", "colour": "Gray", "price": "28.99", "unit": "/ 32oz", "name": "Marine Anti-Rust Paint \u2014 32oz (Gray)", "priceId": "price_1UlOPq7v9C0npdRubRMK0IqQ", "photos": ["products/dsep-vlm-06-1.jpg", "products/dsep-vlm-06-2.jpg", "products/dsep-vlm-06-3.jpg", "products/dsep-vlm-06-4.jpg", "products/dsep-vlm-06-5.jpg"], "skuDisplay": "CQ304H"}, {"sku": "CQ301H", "colour": "White", "price": "28.99", "unit": "/ 32oz", "name": "Marine Anti-Rust Paint \u2014 32oz (White)", "priceId": "price_1UmwOm7v9C0npdRu56ED3hUb", "photos": ["products/cq301h-1.jpg"], "skuDisplay": "CQ301H"}, {"sku": "CQ302H", "colour": "Black", "price": "28.99", "unit": "/ 32oz", "name": "Marine Anti-Rust Paint \u2014 32oz (Black)", "priceId": "price_1UmwOn7v9C0npdRuU6FCO6Hu", "photos": ["products/cq302h-1.jpg"], "skuDisplay": "CQ302H"}, {"sku": "CQ303H", "colour": "Red", "price": "28.99", "unit": "/ 32oz", "name": "Marine Anti-Rust Paint \u2014 32oz (Red)", "priceId": "price_1UmwOo7v9C0npdRu5XC8qwW7", "photos": ["products/cq303h-1.jpg"], "skuDisplay": "CQ303H"}, {"sku": "CQ305H", "colour": "Blue", "price": "28.99", "unit": "/ 32oz", "name": "Marine Anti-Rust Paint \u2014 32oz (Blue)", "priceId": "price_1UmwOq7v9C0npdRud1AxsA6g", "photos": ["products/cq305h-1.jpg"], "skuDisplay": "CQ305H"}], "marine1": [{"sku": "CQ304H-1GAL", "colour": "Gray", "price": "79.99", "unit": "/ 1 Gallon", "name": "Marine Anti-Rust Paint \u2014 1 Gallon (Gray)", "priceId": "price_1UmwOr7v9C0npdRuoddYd8aJ", "photos": ["products/cq304h-1gal-1.jpg"], "skuDisplay": "CQ304H-1GAL"}, {"sku": "CQ301H-1GAL", "colour": "White", "price": "79.99", "unit": "/ 1 Gallon", "name": "Marine Anti-Rust Paint \u2014 1 Gallon (White)", "priceId": "price_1UmwOs7v9C0npdRuVwbHFSpU", "photos": ["products/cq301h-1gal-1.jpg"], "skuDisplay": "CQ301H-1GAL"}, {"sku": "CQ302H-1GAL", "colour": "Black", "price": "79.99", "unit": "/ 1 Gallon", "name": "Marine Anti-Rust Paint \u2014 1 Gallon (Black)", "priceId": "price_1UmwOt7v9C0npdRuqBp5SkZm", "photos": ["products/cq302h-1gal-1.jpg"], "skuDisplay": "CQ302H-1GAL"}, {"sku": "CQ303H-1GAL", "colour": "Iron Red", "price": "79.99", "unit": "/ 1 Gallon", "name": "Marine Anti-Rust Paint \u2014 1 Gallon (Iron Red)", "priceId": "price_1UmwOv7v9C0npdRumU7ybpxN", "photos": ["products/cq303h-1gal-1.jpg"], "skuDisplay": "CQ303H-1GAL"}, {"sku": "CQ305H-1GAL", "colour": "Blue", "price": "79.99", "unit": "/ 1 Gallon", "name": "Marine Anti-Rust Paint \u2014 1 Gallon (Blue)", "priceId": "price_1UmwOw7v9C0npdRuTyBxdv9j", "photos": ["products/cq305h-1gal-1.jpg"], "skuDisplay": "CQ305H-1GAL"}], "antirust": [{"sku": "D1FXQ-A01", "colour": "White", "price": "54.99", "unit": "/ 1 Gallon", "name": "Water-Based Anti-Rust Paint \u2014 1 Gallon (White)", "priceId": "price_1UmwOx7v9C0npdRuje34Mkfk", "photos": ["products/d1fxq-a01-1.jpg"], "skuDisplay": "D1FXQ-A01"}, {"sku": "D1FXQ-A02", "colour": "Black", "price": "54.99", "unit": "/ 1 Gallon", "name": "Water-Based Anti-Rust Paint \u2014 1 Gallon (Black)", "priceId": "price_1UmwOy7v9C0npdRuZcz0zyWu", "photos": ["products/d1fxq-a02-1.jpg"], "skuDisplay": "D1FXQ-A02"}, {"sku": "D1FXQ-A03", "colour": "Red", "price": "54.99", "unit": "/ 1 Gallon", "name": "Water-Based Anti-Rust Paint \u2014 1 Gallon (Red)", "priceId": "price_1UmwOz7v9C0npdRuGJbfq4kJ", "photos": ["products/d1fxq-a03-1.jpg"], "skuDisplay": "D1FXQ-A03"}, {"sku": "D1FXQ-A04", "colour": "Blue", "price": "54.99", "unit": "/ 1 Gallon", "name": "Water-Based Anti-Rust Paint \u2014 1 Gallon (Blue)", "priceId": "price_1UmwP17v9C0npdRuhLM5LvK8", "photos": ["products/d1fxq-a04-1.jpg"], "skuDisplay": "D1FXQ-A04"}], "waterproof": [{"sku": "FSQ-A01", "colour": "Clear Asphalt 32oz", "price": "29.99", "unit": "/ 32oz", "name": "Waterproof Coating (Clear Asphalt 32oz)", "priceId": "price_1UmwP27v9C0npdRuE48QPjU2", "photos": ["products/fsq-a01-1.jpg"], "skuDisplay": "FSQ-A01"}, {"sku": "FSQ-A02", "colour": "Black Asphalt 32oz", "price": "29.99", "unit": "/ 32oz", "name": "Waterproof Coating (Black Asphalt 32oz)", "priceId": "price_1UmwP37v9C0npdRuHdfOFV0K", "photos": ["products/fsq-a02-1.jpg"], "skuDisplay": "FSQ-A02"}, {"sku": "FSQ-A03", "colour": "Clear Asphalt 1 Gallon", "price": "59.99", "unit": "/ 1 Gallon", "name": "Waterproof Coating (Clear Asphalt 1 Gallon)", "priceId": "price_1UmwP47v9C0npdRu9uDDbRkm", "photos": ["products/fsq-a03-1.jpg"], "skuDisplay": "FSQ-A03"}, {"sku": "FSQ-A04", "colour": "Black Asphalt 1 Gallon", "price": "59.99", "unit": "/ 1 Gallon", "name": "Waterproof Coating (Black Asphalt 1 Gallon)", "priceId": "price_1UmwP57v9C0npdRuCgMamGZc", "photos": ["products/fsq-a04-1.jpg"], "skuDisplay": "FSQ-A04"}, {"sku": "FSQ-S01", "colour": "Clear Rubber 32oz", "price": "29.99", "unit": "/ 32oz", "name": "Waterproof Coating (Clear Rubber 32oz)", "priceId": "price_1UmwP77v9C0npdRub56TXIiK", "photos": ["products/fsq-s01-1.jpg"], "skuDisplay": "FSQ-S01"}, {"sku": "FSQ-S02", "colour": "Black Rubber 32oz", "price": "29.99", "unit": "/ 32oz", "name": "Waterproof Coating (Black Rubber 32oz)", "priceId": "price_1UmwP87v9C0npdRuBuHXysFg", "photos": ["products/fsq-s02-1.jpg"], "skuDisplay": "FSQ-S02"}, {"sku": "FSQ-S03", "colour": "Clear Rubber 1 Gallon", "price": "59.99", "unit": "/ 1 Gallon", "name": "Waterproof Coating (Clear Rubber 1 Gallon)", "priceId": "price_1UmwP97v9C0npdRuqNi1Zs1v", "photos": ["products/fsq-s03-1.jpg"], "skuDisplay": "FSQ-S03"}, {"sku": "FSQ-S04", "colour": "Black Rubber 1 Gallon", "price": "59.99", "unit": "/ 1 Gallon", "name": "Waterproof Coating (Black Rubber 1 Gallon)", "priceId": "price_1UmwPB7v9C0npdRuf4Oa5HrK", "photos": ["products/fsq-s04-1.jpg"], "skuDisplay": "FSQ-S04"}]};
+        document.querySelectorAll(".cat-filter-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll(".cat-filter-btn").forEach(function (b) { b.classList.toggle("selected", b === btn); });
+            var f = btn.getAttribute("data-filter");
+            document.querySelectorAll(".product-card[data-category]").forEach(function (card) {
+              card.hidden = f !== "All" && card.getAttribute("data-category") !== f;
+            });
           });
-        }
-
-        var slides = [], dots = [], failed = [], currentSlide = 0;
-
-        function validIndexes() {
-          var idxs = [];
-          slides.forEach(function (s, i) { if (!failed[i]) idxs.push(i); });
-          return idxs;
-        }
-        function refreshState() {
-          var valid = validIndexes();
-          dots.forEach(function (d, i) { d.style.display = failed[i] ? "none" : ""; });
-          if (valid.length === 0) {
-            carousel.classList.add("no-photos");
-          } else if (valid.length === 1) {
-            carousel.classList.add("single-photo");
-          } else {
-            carousel.classList.remove("single-photo");
+        });
+        document.querySelectorAll(".product-card[data-card]").forEach(function (card) {
+          var variants = CATALOGUE[card.getAttribute("data-card")] || [];
+          var carousel = card.querySelector(".carousel");
+          var nameEl = card.querySelector(".product-name");
+          var skuEl = card.querySelector(".product-sku span");
+          var priceEl = card.querySelector('[itemprop="price"]');
+          var unitEl = card.querySelector(".product-price .unit");
+          var colourNameEl = card.querySelector(".colour-name");
+          var buyWrap = card.querySelector(".product-buy");
+          var addBtn = card.querySelector(".add-to-cart-btn");
+          var btns = Array.prototype.slice.call(card.querySelectorAll(".cat-colour-btn"));
+          function select(v, idx) {
+            nameEl.textContent = v.name;
+            skuEl.textContent = v.skuDisplay;
+            priceEl.textContent = v.price;
+            priceEl.setAttribute("content", v.price);
+            unitEl.textContent = v.unit;
+            colourNameEl.textContent = v.colour;
+            carousel.setAttribute("data-sku", v.sku);
+            buyWrap.setAttribute("data-sku", v.sku);
+            addBtn.setAttribute("data-sku", v.sku);
+            addBtn.setAttribute("data-name", v.name);
+            addBtn.setAttribute("data-price", v.price);
+            addBtn.setAttribute("data-unit", v.unit);
+            addBtn.setAttribute("data-price-id", v.priceId);
+            addBtn.setAttribute("data-colour", v.colour);
+            btns.forEach(function (b, i) {
+              b.classList.toggle("selected", i === idx);
+              b.setAttribute("aria-checked", i === idx ? "true" : "false");
+            });
+            var slides = carousel.querySelectorAll(".carousel-slide");
+            var dots = carousel.querySelectorAll(".dot");
+            slides.forEach(function (img, i) {
+              if (i < v.photos.length) {
+                img.setAttribute("src", v.photos[i]);
+                img.setAttribute("alt", v.name + ", photo " + (i + 1));
+                img.style.display = "";
+              } else { img.style.display = "none"; }
+              img.classList.toggle("active", i === 0);
+            });
+            dots.forEach(function (d, i) {
+              d.style.display = i < v.photos.length ? "" : "none";
+              d.classList.toggle("active", i === 0);
+            });
           }
-        }
-        function showSlide(i) {
-          var valid = validIndexes();
-          if (valid.length === 0) return;
-          if (valid.indexOf(i) === -1) i = valid[0];
-          currentSlide = i;
-          slides.forEach(function (s, idx) { s.classList.toggle("active", idx === currentSlide); });
-          dots.forEach(function (d, idx) { d.classList.toggle("active", idx === currentSlide); });
-        }
-        function step(dir) {
-          var valid = validIndexes();
-          if (valid.length < 2) return;
-          var pos = valid.indexOf(currentSlide);
-          pos = (pos + dir + valid.length) % valid.length;
-          showSlide(valid[pos]);
-        }
-        function updateCarousel(variant) {
-          // The 8 slide <img> elements stay put (so the photo-zoom click
-          // handlers bound at page load keep working); only their sources
-          // change. White has 6 photos, Black has 8 — slots beyond the
-          // selected colour's photo count are hidden. Failed/visibility
-          // state is reset for the new colour.
-          slides.forEach(function (img, i) {
-            if (i < variant.photos.length) {
-              img.setAttribute("src", variant.photos[i]);
-              img.setAttribute("alt", variant.cartName + ", photo " + (i + 1));
-              img.style.display = "";
-              failed[i] = false;
-            } else {
-              img.style.display = "none";
-              failed[i] = true;
-            }
-            img.classList.toggle("active", i === 0);
-          });
-          dots.forEach(function (d, i) {
-            d.style.display = i < variant.photos.length ? "" : "none";
-            d.classList.toggle("active", i === 0);
-          });
-          carousel.classList.remove("no-photos", "single-photo");
-          currentSlide = 0;
-          refreshState();
-        }
-        function selectVariant(variant) {
-          swatchEl.className = "product-swatch " + variant.swatch;
-          carousel.setAttribute("data-sku", variant.sku);
-          buyWrap.setAttribute("data-sku", variant.sku);
-          nameEl.textContent = variant.cartName;
-          skuEl.textContent = variant.sku;
-          priceEl.textContent = variant.price;
-          priceEl.setAttribute("content", variant.price);
-          unitEl.textContent = variant.unit;
-          descEl.textContent = variant.desc;
-          descEl.classList.remove("is-open");
-          moreBtn.textContent = "More";
-          moreBtn.style.display =
-            descEl.scrollHeight > descEl.clientHeight + 1 ? "" : "none";
-          specsEl.innerHTML = variant.specs;
-          finishTagEl.textContent = variant.finishTag;
-          colourNameEl.textContent = variant.colour;
-          addBtn.setAttribute("data-sku", variant.sku);
-          addBtn.setAttribute("data-name", variant.cartName);
-          addBtn.setAttribute("data-price", variant.price);
-          addBtn.setAttribute("data-unit", variant.unit);
-          addBtn.setAttribute("data-price-id", variant.priceId);
-          addBtn.setAttribute("data-colour", variant.colour);
-          pickerBtns.forEach(function (b) {
-            var on = b.getAttribute("data-colour") === variant.colour;
-            b.classList.toggle("selected", on);
-            b.setAttribute("aria-checked", on ? "true" : "false");
-          });
-          updateCarousel(variant);
-        }
-
-        pickerBtns.forEach(function (b) {
-          b.addEventListener("click", function () {
-            var colour = b.getAttribute("data-colour");
-            VARIANTS.forEach(function (v) { if (v.colour === colour) selectVariant(v); });
+          btns.forEach(function (b) {
+            b.addEventListener("click", function () {
+              var idx = parseInt(b.getAttribute("data-idx"), 10);
+              if (variants[idx]) select(variants[idx], idx);
+            });
           });
         });
-
-        // Wire the spray carousel once (slides/dots/arrows are persistent —
-        // only their image sources change per colour).
-        slides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
-        dots = Array.prototype.slice.call(carousel.querySelectorAll(".dot"));
-        failed = slides.map(function () { return false; });
-        slides.forEach(function (img, i) {
-          img.addEventListener("error", function () {
-            failed[i] = true;
-            img.style.display = "none";
-            refreshState();
-            if (currentSlide === i) showSlide(validIndexes()[0]);
-          });
-        });
-        var prevBtn = carousel.querySelector(".carousel-arrow.prev");
-        var nextBtn = carousel.querySelector(".carousel-arrow.next");
-        if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
-        if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
-        dots.forEach(function (d) {
-          d.addEventListener("click", function () {
-            showSlide(parseInt(d.getAttribute("data-idx"), 10));
-          });
-        });
-
-        // Touch swipe (attached once).
-        var touchStartX = null;
-        carousel.addEventListener("touchstart", function (e) {
-          touchStartX = e.changedTouches[0].clientX;
-        }, { passive: true });
-        carousel.addEventListener("touchend", function (e) {
-          if (touchStartX === null) return;
-          var dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 40) step(dx > 0 ? -1 : 1);
-          touchStartX = null;
-        });
-
-        selectVariant(VARIANTS[0]); // default: White
       })();
     </script>
-
-
-    <script>
-      // ---------- Concrete Floor Paint (Acrylic) colour picker ----------
-      // One card, two colours (Smoky Gray / Lake Blue) — the same
-      // single-component acrylic paint. Picking a colour swaps the card
-      // photos, name, SKU, description and the Add to Cart data (SKU +
-      // Stripe price ID). Price, unit, specs and finish tag are identical
-      // for both colours and are re-applied on every switch anyway.
-      // The acrylic carousel is managed here, not by the generic carousel
-      // code above (it carries data-managed="true" and is skipped there).
-      (function () {
-        var VARIANTS = [
-                  {
-                            "colour": "Smoky Gray",
-                            "cartName": "Concrete Floor Paint \u2014 Acrylic (Smoky Gray)",
-                            "sku": "DSEP-ACF-02",
-                            "swatch": "sw-silver",
-                            "priceId": "price_1UlOPm7v9C0npdRuQMA24ddR",
-                            "price": "186.99",
-                            "unit": "/ 5-gallon pail",
-                            "finishTag": "Satin",
-                            "desc": "Single-component, no-mix acrylic concrete coating in silver gray \u2014 a water- and slip-resistant satin finish for garages, basements, and pool decks, indoors or out.",
-                            "specs": "<div class=\"spec\"><span>Size</span><strong>5 Gallon</strong></div><div class=\"spec\"><span>Coverage</span><strong>800\u20131,000 sq ft</strong></div><div class=\"spec\"><span>Full Cure</span><strong>5 days</strong></div><div class=\"spec\"><span>Finish</span><strong>Satin</strong></div>",
-                            "photos": [
-                                      "products/dsep-acf-02-1.jpg",
-                                      "products/dsep-acf-02-3.jpg",
-                                      "products/dsep-acf-02-4.jpg",
-                                      "products/dsep-acf-02-5.jpg",
-                                      "products/dsep-acf-02-6.jpg",
-                                      "products/dsep-acf-02-7.jpg",
-                                      "products/dsep-acf-02-8.jpg"
-                            ]
-                  },
-                  {
-                            "colour": "Lake Blue",
-                            "cartName": "Concrete Floor Paint \u2014 Acrylic (Lake Blue)",
-                            "sku": "DSEP-SPS-03",
-                            "swatch": "sw-lake",
-                            "priceId": "price_1UlOPn7v9C0npdRuBfpmpSRc",
-                            "price": "186.99",
-                            "unit": "/ 5-gallon pail",
-                            "finishTag": "Satin",
-                            "desc": "A water-based, single-component acrylic floor coating in lake blue, built for heavy-traffic concrete with built-in slip resistance.",
-                            "specs": "<div class=\"spec\"><span>Size</span><strong>5 Gallon</strong></div><div class=\"spec\"><span>Coverage</span><strong>800\u20131,000 sq ft</strong></div><div class=\"spec\"><span>Full Cure</span><strong>5 days</strong></div><div class=\"spec\"><span>Finish</span><strong>Satin</strong></div>",
-                            "photos": [
-                                      "products/dsep-sps-03-1.jpg",
-                                      "products/dsep-sps-03-2.jpg",
-                                      "products/dsep-sps-03-4.jpg",
-                                      "products/dsep-sps-03-5.jpg",
-                                      "products/dsep-sps-03-6.jpg",
-                                      "products/dsep-sps-03-7.jpg",
-                                      "products/dsep-sps-03-8.jpg"
-                            ]
-                  }
-        ];
-
-        var card = document.getElementById("acrylicCard");
-        if (!card) return;
-        var swatchEl = document.getElementById("acrylicSwatch");
-        var carousel = document.getElementById("acrylicCarousel");
-        var nameEl = document.getElementById("acrylicName");
-        var skuEl = document.getElementById("acrylicSku");
-        var priceEl = document.getElementById("acrylicPrice");
-        var unitEl = document.getElementById("acrylicUnit");
-        var descEl = document.getElementById("acrylicDesc");
-        var specsEl = document.getElementById("acrylicSpecs");
-        var finishTagEl = document.getElementById("acrylicFinishTag");
-        var colourNameEl = document.getElementById("acrylicColourName");
-        var buyWrap = document.getElementById("acrylicBuy");
-        var addBtn = document.getElementById("acrylicAddBtn");
-        var pickerBtns = Array.prototype.slice.call(
-          document.querySelectorAll("#acrylicColourPicker .acrylic-colour-btn"));
-
-        // The generic description clamp above only adds a "More" button at
-        // page load, so this card manages its own button on every switch
-        // (same approach as the spray card).
-        var moreBtn = descEl.nextElementSibling;
-        if (!moreBtn || !moreBtn.classList.contains("desc-more")) {
-          moreBtn = document.createElement("button");
-          moreBtn.type = "button";
-          moreBtn.className = "desc-more";
-          moreBtn.textContent = "More";
-          descEl.insertAdjacentElement("afterend", moreBtn);
-          moreBtn.addEventListener("click", function () {
-            var open = descEl.classList.toggle("is-open");
-            moreBtn.textContent = open ? "Less" : "More";
-          });
-        }
-
-        var slides = [], dots = [], failed = [], currentSlide = 0;
-
-        function validIndexes() {
-          var idxs = [];
-          slides.forEach(function (s, i) { if (!failed[i]) idxs.push(i); });
-          return idxs;
-        }
-        function refreshState() {
-          var valid = validIndexes();
-          dots.forEach(function (d, i) { d.style.display = failed[i] ? "none" : ""; });
-          if (valid.length === 0) {
-            carousel.classList.add("no-photos");
-          } else if (valid.length === 1) {
-            carousel.classList.add("single-photo");
-          } else {
-            carousel.classList.remove("single-photo");
-          }
-        }
-        function showSlide(i) {
-          var valid = validIndexes();
-          if (valid.length === 0) return;
-          if (valid.indexOf(i) === -1) i = valid[0];
-          currentSlide = i;
-          slides.forEach(function (s, idx) { s.classList.toggle("active", idx === currentSlide); });
-          dots.forEach(function (d, idx) { d.classList.toggle("active", idx === currentSlide); });
-        }
-        function step(dir) {
-          var valid = validIndexes();
-          if (valid.length < 2) return;
-          var pos = valid.indexOf(currentSlide);
-          pos = (pos + dir + valid.length) % valid.length;
-          showSlide(valid[pos]);
-        }
-        function updateCarousel(variant) {
-          // The 7 slide <img> elements stay put (so the photo-zoom click
-          // handlers bound at page load keep working); only their sources
-          // change. Failed/visibility state is reset for the new colour.
-          slides.forEach(function (img, i) {
-            if (i < variant.photos.length) {
-              img.setAttribute("src", variant.photos[i]);
-              img.setAttribute("alt", variant.cartName + ", photo " + (i + 1));
-              img.style.display = "";
-              failed[i] = false;
-            } else {
-              img.style.display = "none";
-              failed[i] = true;
-            }
-            img.classList.toggle("active", i === 0);
-          });
-          dots.forEach(function (d, i) {
-            d.style.display = i < variant.photos.length ? "" : "none";
-            d.classList.toggle("active", i === 0);
-          });
-          carousel.classList.remove("no-photos", "single-photo");
-          currentSlide = 0;
-          refreshState();
-        }
-        function selectVariant(variant) {
-          swatchEl.className = "product-swatch " + variant.swatch;
-          carousel.setAttribute("data-sku", variant.sku);
-          buyWrap.setAttribute("data-sku", variant.sku);
-          nameEl.textContent = variant.cartName;
-          skuEl.textContent = variant.sku;
-          priceEl.textContent = variant.price;
-          priceEl.setAttribute("content", variant.price);
-          unitEl.textContent = variant.unit;
-          descEl.textContent = variant.desc;
-          descEl.classList.remove("is-open");
-          moreBtn.textContent = "More";
-          moreBtn.style.display =
-            descEl.scrollHeight > descEl.clientHeight + 1 ? "" : "none";
-          specsEl.innerHTML = variant.specs;
-          finishTagEl.textContent = variant.finishTag;
-          colourNameEl.textContent = variant.colour;
-          addBtn.setAttribute("data-sku", variant.sku);
-          addBtn.setAttribute("data-name", variant.cartName);
-          addBtn.setAttribute("data-price", variant.price);
-          addBtn.setAttribute("data-unit", variant.unit);
-          addBtn.setAttribute("data-price-id", variant.priceId);
-          addBtn.setAttribute("data-colour", variant.colour);
-          pickerBtns.forEach(function (b) {
-            var on = b.getAttribute("data-colour") === variant.colour;
-            b.classList.toggle("selected", on);
-            b.setAttribute("aria-checked", on ? "true" : "false");
-          });
-          updateCarousel(variant);
-        }
-
-        pickerBtns.forEach(function (b) {
-          b.addEventListener("click", function () {
-            var colour = b.getAttribute("data-colour");
-            VARIANTS.forEach(function (v) { if (v.colour === colour) selectVariant(v); });
-          });
-        });
-
-        // Wire the acrylic carousel once (slides/dots/arrows are persistent
-        // — only their image sources change per colour).
-        slides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
-        dots = Array.prototype.slice.call(carousel.querySelectorAll(".dot"));
-        failed = slides.map(function () { return false; });
-        slides.forEach(function (img, i) {
-          img.addEventListener("error", function () {
-            failed[i] = true;
-            img.style.display = "none";
-            refreshState();
-            if (currentSlide === i) showSlide(validIndexes()[0]);
-          });
-        });
-        var prevBtn = carousel.querySelector(".carousel-arrow.prev");
-        var nextBtn = carousel.querySelector(".carousel-arrow.next");
-        if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
-        if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
-        dots.forEach(function (d) {
-          d.addEventListener("click", function () {
-            showSlide(parseInt(d.getAttribute("data-idx"), 10));
-          });
-        });
-
-        // Touch swipe (attached once).
-        var touchStartX = null;
-        carousel.addEventListener("touchstart", function (e) {
-          touchStartX = e.changedTouches[0].clientX;
-        }, { passive: true });
-        carousel.addEventListener("touchend", function (e) {
-          if (touchStartX === null) return;
-          var dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 40) step(dx > 0 ? -1 : 1);
-          touchStartX = null;
-        });
-
-        selectVariant(VARIANTS[0]); // default: Smoky Gray
-      })();
-    </script>
-
-
-    <script>
-      // ---------- Ceramic Tile & Tub Refinishing Kit colour picker ----------
-      // One card, two colours (Black / Grey). Picking a colour swaps the
-      // card photos, name, SKU, price, unit, description, specs, finish
-      // tag, swatch and the Add to Cart data (SKU + Stripe price ID).
-      // The ceramic carousel is managed here, not by the generic carousel
-      // code above (it carries data-managed="true" and is skipped there).
-      (function () {
-        var VARIANTS = [
-                  {
-                                    "colour": "Black",
-                                    "cartName": "Ceramic Tile & Tub Refinishing Kit (Black)",
-                                    "sku": "DSEP-FGQ-05",
-                                    "swatch": "sw-black",
-                                    "priceId": "price_1UlOPq7v9C0npdRuml3Ejl45",
-                                    "price": "31.80",
-                                    "unit": "/ kit",
-                                    "finishTag": "Refinishing Kit",
-                                    "desc": "A brush-on black refinishing kit for ceramic tile, tubs, sinks, and countertops \u2014 includes curing agent, with a second coat applied 24 hours after the first.",
-                                    "specs": "<div class=\"spec\"><span>Includes</span><strong>Paint + curing agent</strong></div><div class=\"spec\"><span>Coverage</span><strong>~50\u201360 sq ft</strong></div><div class=\"spec\"><span>Full Cure</span><strong>7+ days</strong></div><div class=\"spec\"><span>Finish</span><strong>Gloss</strong></div>",
-                                    "photos": [
-                                                      "products/dsep-fgq-05-1.jpg",
-                                                      "products/dsep-fgq-05-2.jpg",
-                                                      "products/dsep-fgq-05-3.jpg",
-                                                      "products/dsep-fgq-05-4.jpg"
-                                    ]
-                  },
-                  {
-                                    "colour": "Grey",
-                                    "cartName": "Ceramic Tile & Tub Refinishing Kit (Grey)",
-                                    "sku": "DSEP-GCT-01-7",
-                                    "swatch": "sw-silver",
-                                    "priceId": "price_1UlOPs7v9C0npdRuVPN7YKfX",
-                                    "price": "31.99",
-                                    "unit": "32 Fluid Ounces/ unit",
-                                    "finishTag": "High-Gloss",
-                                    "desc": "REMODEL IT YOURSELF: No need to hire a spendy expert. This refinishing kit takes the expense out of bathtub improvement. Perfect for renters, apartment dwellers, and residential or commercial tubs, sinks, showers.\nNON-TOXIC: Fumes-free and made without harmful chemicals long-lasting, odorless, Its thick, full-seal coating restores tub surfaces to a \u201clike new\u201d bright gloss.\nSTEP-BY-STEP DEMO VIDEOS: Free videos take the mystery out of re-glazing. We guide you through the prep, the application, and finishing steps. If you can follow instructions, you can DIY recast your tub in 2 to 4 hours.\nKIT CONTAINS EVERY TOOL YOU NEED: Our tub & sink remodeling kits include foam roller with covers, and easy-pouring, safe-to-use 2K enamel.\n24-HOUR CURE TIME: After applying, it takes 24 hours to \u201cset\u201d before using your tub/shower. Maintain 72 degrees Fahrenheit in bathroom for shortest cure. In lower temps, it will take longer to set.",
-                                    "specs": "<div class=\"spec\"><span>Size</span><strong>32 Fl Oz (Pack of 1)</strong></div><div class=\"spec\"><span>Special Feature</span><strong>Low Odor</strong></div><div class=\"spec\"><span>Coverage</span><strong>50-60sq.ft</strong></div><div class=\"spec\"><span>Dry Time In Hours</span><strong>48</strong></div>",
-                                    "photos": [
-                                                      "products/dsep-gct-01-7-1.jpg",
-                                                      "products/dsep-gct-01-7-2.jpg",
-                                                      "products/dsep-gct-01-7-3.jpg",
-                                                      "products/dsep-gct-01-7-4.jpg",
-                                                      "products/dsep-gct-01-7-5.jpg",
-                                                      "products/dsep-gct-01-7-6.jpg"
-                                    ]
-                  }
-];
-
-        var card = document.getElementById("ceramicCard");
-        if (!card) return;
-        var swatchEl = document.getElementById("ceramicSwatch");
-        var carousel = document.getElementById("ceramicCarousel");
-        var nameEl = document.getElementById("ceramicName");
-        var skuEl = document.getElementById("ceramicSku");
-        var priceEl = document.getElementById("ceramicPrice");
-        var unitEl = document.getElementById("ceramicUnit");
-        var descEl = document.getElementById("ceramicDesc");
-        var specsEl = document.getElementById("ceramicSpecs");
-        var finishTagEl = document.getElementById("ceramicFinishTag");
-        var colourNameEl = document.getElementById("ceramicColourName");
-        var buyWrap = document.getElementById("ceramicBuy");
-        var addBtn = document.getElementById("ceramicAddBtn");
-        var pickerBtns = Array.prototype.slice.call(
-          document.querySelectorAll("#ceramicColourPicker .ceramic-colour-btn"));
-
-        // The generic description clamp above only adds a "More" button at
-        // page load, so this card manages its own button on every switch
-        // (same approach as the spray/acrylic cards).
-        var moreBtn = descEl.nextElementSibling;
-        if (!moreBtn || !moreBtn.classList.contains("desc-more")) {
-          moreBtn = document.createElement("button");
-          moreBtn.type = "button";
-          moreBtn.className = "desc-more";
-          moreBtn.textContent = "More";
-          descEl.insertAdjacentElement("afterend", moreBtn);
-          moreBtn.addEventListener("click", function () {
-            var open = descEl.classList.toggle("is-open");
-            moreBtn.textContent = open ? "Less" : "More";
-          });
-        }
-
-        var slides = [], dots = [], failed = [], currentSlide = 0;
-
-        function validIndexes() {
-          var idxs = [];
-          slides.forEach(function (s, i) { if (!failed[i]) idxs.push(i); });
-          return idxs;
-        }
-        function refreshState() {
-          var valid = validIndexes();
-          dots.forEach(function (d, i) { d.style.display = failed[i] ? "none" : ""; });
-          if (valid.length === 0) {
-            carousel.classList.add("no-photos");
-          } else if (valid.length === 1) {
-            carousel.classList.add("single-photo");
-          } else {
-            carousel.classList.remove("single-photo");
-          }
-        }
-        function showSlide(i) {
-          var valid = validIndexes();
-          if (valid.length === 0) return;
-          if (valid.indexOf(i) === -1) i = valid[0];
-          currentSlide = i;
-          slides.forEach(function (s, idx) { s.classList.toggle("active", idx === currentSlide); });
-          dots.forEach(function (d, idx) { d.classList.toggle("active", idx === currentSlide); });
-        }
-        function step(dir) {
-          var valid = validIndexes();
-          if (valid.length < 2) return;
-          var pos = valid.indexOf(currentSlide);
-          pos = (pos + dir + valid.length) % valid.length;
-          showSlide(valid[pos]);
-        }
-        function updateCarousel(variant) {
-          // The 6 slide <img> elements stay put (so the photo-zoom click
-          // handlers bound at page load keep working); only their sources
-          // change. Failed/visibility state is reset for the new colour.
-          slides.forEach(function (img, i) {
-            if (i < variant.photos.length) {
-              img.setAttribute("src", variant.photos[i]);
-              img.setAttribute("alt", variant.cartName + ", photo " + (i + 1));
-              img.style.display = "";
-              failed[i] = false;
-            } else {
-              img.style.display = "none";
-              failed[i] = true;
-            }
-            img.classList.toggle("active", i === 0);
-          });
-          dots.forEach(function (d, i) {
-            d.style.display = i < variant.photos.length ? "" : "none";
-            d.classList.toggle("active", i === 0);
-          });
-          carousel.classList.remove("no-photos", "single-photo");
-          currentSlide = 0;
-          refreshState();
-        }
-        function selectVariant(variant) {
-          swatchEl.className = "product-swatch " + variant.swatch;
-          carousel.setAttribute("data-sku", variant.sku);
-          buyWrap.setAttribute("data-sku", variant.sku);
-          nameEl.textContent = variant.cartName;
-          skuEl.textContent = variant.sku;
-          priceEl.textContent = variant.price;
-          priceEl.setAttribute("content", variant.price);
-          unitEl.textContent = variant.unit;
-          descEl.textContent = variant.desc;
-          descEl.classList.remove("is-open");
-          moreBtn.textContent = "More";
-          moreBtn.style.display =
-            descEl.scrollHeight > descEl.clientHeight + 1 ? "" : "none";
-          specsEl.innerHTML = variant.specs;
-          finishTagEl.textContent = variant.finishTag;
-          colourNameEl.textContent = variant.colour;
-          addBtn.setAttribute("data-sku", variant.sku);
-          addBtn.setAttribute("data-name", variant.cartName);
-          addBtn.setAttribute("data-price", variant.price);
-          addBtn.setAttribute("data-unit", variant.unit);
-          addBtn.setAttribute("data-price-id", variant.priceId);
-          addBtn.setAttribute("data-colour", variant.colour);
-          pickerBtns.forEach(function (b) {
-            var on = b.getAttribute("data-colour") === variant.colour;
-            b.classList.toggle("selected", on);
-            b.setAttribute("aria-checked", on ? "true" : "false");
-          });
-          updateCarousel(variant);
-        }
-
-        pickerBtns.forEach(function (b) {
-          b.addEventListener("click", function () {
-            var colour = b.getAttribute("data-colour");
-            VARIANTS.forEach(function (v) { if (v.colour === colour) selectVariant(v); });
-          });
-        });
-
-        // Wire the ceramic carousel once (slides/dots/arrows are persistent
-        // — only their image sources change per colour).
-        slides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
-        dots = Array.prototype.slice.call(carousel.querySelectorAll(".dot"));
-        failed = slides.map(function () { return false; });
-        slides.forEach(function (img, i) {
-          img.addEventListener("error", function () {
-            failed[i] = true;
-            img.style.display = "none";
-            refreshState();
-            if (currentSlide === i) showSlide(validIndexes()[0]);
-          });
-        });
-        var prevBtn = carousel.querySelector(".carousel-arrow.prev");
-        var nextBtn = carousel.querySelector(".carousel-arrow.next");
-        if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
-        if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
-        dots.forEach(function (d) {
-          d.addEventListener("click", function () {
-            showSlide(parseInt(d.getAttribute("data-idx"), 10));
-          });
-        });
-
-        // Touch swipe (attached once).
-        var touchStartX = null;
-        carousel.addEventListener("touchstart", function (e) {
-          touchStartX = e.changedTouches[0].clientX;
-        }, { passive: true });
-        carousel.addEventListener("touchend", function (e) {
-          if (touchStartX === null) return;
-          var dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 40) step(dx > 0 ? -1 : 1);
-          touchStartX = null;
-        });
-
-        selectVariant(VARIANTS[0]); // default: Black
-      })();
-    </script>
-
 </body></html>
